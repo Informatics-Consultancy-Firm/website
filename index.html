@@ -1,2455 +1,745 @@
-<!DOCTYPE html>  
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Informatics Consultancy Firm — Sierra Leone</title>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-blue: #004080;
-            --white: #ffffff;
-            --off-white: #f8f9fa;
-            --border: #e2e8f0;
-            --text: #000000;
-            --muted: #666666;
-            --shadow: 0 4px 20px rgba(0, 64, 128, 0.12);
-            --shadow-lift: 0 12px 40px rgba(0, 64, 128, 0.20);
-        }
-
-        *, *::before, *::after { 
-            margin: 0; 
-            padding: 0; 
-            box-sizing: border-box; 
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Oswald', Arial, sans-serif;
-            background: var(--off-white);
-            color: var(--text);
-            font-size: 16px;
-            line-height: 1.7;
-            font-weight: 400;
-        }
-
-        /* HEADER */
-        header {
-            background: var(--white);
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 3px solid var(--primary-blue);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-        
-        .brand-logo {
-            width: 80px;
-            height: 80px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--white);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        
-        .brand-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-        
-        .brand-text h1 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--primary-blue);
-            letter-spacing: -0.5px;
-            line-height: 1.2;
-        }
-        
-        .brand-text p {
-            font-size: 0.95rem;
-            color: var(--muted);
-            font-family: 'Oswald', sans-serif;
-            margin-top: 0.25rem;
-            font-weight: 300;
-        }
-
-        .header-stats {
-            display: flex;
-            gap: 2rem;
-        }
-        
-        .hstat {
-            text-align: center;
-            border-left: 2px solid var(--border);
-            padding-left: 1.5rem;
-        }
-        
-        .hstat:first-child { 
-            border-left: none; 
-            padding-left: 0; 
-        }
-        
-        .hstat-num {
-            font-family: 'Oswald', sans-serif;
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary-blue);
-            line-height: 1;
-        }
-        
-        .hstat-label {
-            font-size: 0.75rem;
-            color: var(--muted);
-            font-family: 'Oswald', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-top: 0.25rem;
-            font-weight: 400;
-        }
-
-        /* NAVIGATION */
-        nav {
-            background: var(--primary-blue);
-            position: sticky;
-            top: 0;
-            z-index: 500;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .nav-inner {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            align-items: stretch;
-            justify-content: center;
-        }
-        
-        .nav-tab {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            color: rgba(255,255,255,0.85);
-            padding: 1rem 1.75rem;
-            border: none;
-            background: none;
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            white-space: nowrap;
-        }
-        
-        .nav-tab:hover {
-            color: var(--white);
-            background: rgba(255,255,255,0.1);
-        }
-        
-        .nav-tab.active {
-            color: var(--white);
-            border-bottom-color: var(--white);
-            background: rgba(255,255,255,0.15);
-        }
-
-        .mobile-nav-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-            padding: 1rem;
-            cursor: pointer;
-        }
-
-        /* PAGE SECTIONS */
-        .page-section {
-            display: none;
-            min-height: 80vh;
-        }
-        
-        .page-section.active {
-            display: block;
-            animation: fadeIn 0.4s ease;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .section-inner {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-        }
-
-        /* SECTION TITLE */
-        .section-title-bar {
-            background: var(--primary-blue);
-            color: var(--white);
-            padding: 1.5rem 2rem;
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            border-radius: 8px;
-            margin-bottom: 2rem;
-        }
-        
-        .sbar-text h2 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 600;
-            letter-spacing: -0.5px;
-        }
-        
-        .sbar-text p {
-            font-size: 0.95rem;
-            color: rgba(255,255,255,0.8);
-            margin-top: 0.25rem;
-            font-weight: 300;
-        }
-
-        /* HOME HERO */
-        .home-hero {
-            background: var(--primary-blue);
-            position: relative;
-            overflow: hidden;
-            padding: 5rem 2rem;
-        }
-        
-        .home-hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: repeating-linear-gradient(
-                45deg,
-                transparent,
-                transparent 20px,
-                rgba(255,255,255,0.03) 20px,
-                rgba(255,255,255,0.03) 21px
-            );
-        }
-        
-        .home-hero-inner {
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .hero-content {
-            max-width: 1000px;
-        }
-        
-        .hero-content .kicker {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.9rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.8);
-            margin-bottom: 1.5rem;
-            font-weight: 400;
-        }
-        
-        .hero-content h1 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 700;
-            color: var(--white);
-            line-height: 1.1;
-            letter-spacing: -1px;
-            margin-bottom: 2rem;
-        }
-        
-        .hero-content p {
-            color: rgba(255,255,255,0.95);
-            font-size: 1.2rem;
-            line-height: 1.8;
-            margin-bottom: 1.8rem;
-            font-weight: 300;
-            text-align: justify;
-        }
-        
-        .hero-content p strong {
-            color: var(--white);
-            font-weight: 600;
-        }
-        
-        .hero-actions {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-top: 2.5rem;
-        }
-        
-        .btn {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.95rem;
-            letter-spacing: 0.5px;
-            padding: 1rem 2rem;
-            border-radius: 6px;
-            border: 2px solid;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            transition: all 0.3s;
-            font-weight: 500;
-        }
-        
-        .btn-white {
-            background: var(--white);
-            border-color: var(--white);
-            color: var(--primary-blue);
-        }
-        
-        .btn-white:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
-        
-        .btn-outline {
-            background: transparent;
-            border-color: rgba(255,255,255,0.5);
-            color: var(--white);
-        }
-        
-        .btn-outline:hover {
-            border-color: var(--white);
-            background: rgba(255,255,255,0.1);
-        }
-
-        .btn-blue {
-            background: var(--primary-blue);
-            border-color: var(--primary-blue);
-            color: var(--white);
-        }
-        
-        .btn-blue:hover {
-            background: #0056b3;
-            border-color: #0056b3;
-            transform: translateY(-2px);
-            box-shadow: var(--shadow);
-        }
-
-        /* ABOUT CARDS */
-        .about-strip {
-            background: var(--white);
-            border-top: 3px solid var(--primary-blue);
-            padding: 3rem 2rem;
-        }
-        
-        .about-strip-inner {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-        }
-        
-        .about-card {
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            padding: 2rem;
-            transition: all 0.3s;
-            background: var(--white);
-            cursor: pointer;
-        }
-        
-        .about-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lift);
-            border-color: var(--primary-blue);
-        }
-        
-        .about-card h3 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--primary-blue);
-            margin-bottom: 0.75rem;
-        }
-        
-        .about-card p {
-            font-size: 1rem;
-            color: var(--muted);
-            line-height: 1.6;
-            font-weight: 400;
-        }
-
-        /* ABOUT CONTENT */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            margin-top: 2rem;
-        }
-        
-        .about-text h3 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.75rem;
-            color: var(--primary-blue);
-            margin-bottom: 1.5rem;
-            border-bottom: 3px solid var(--primary-blue);
-            padding-bottom: 0.75rem;
-            display: inline-block;
-        }
-        
-        .about-text p {
-            font-size: 1.05rem;
-            color: var(--text);
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-            font-weight: 400;
-            text-align: justify;
-        }
-        
-        .about-list {
-            list-style: none;
-            margin-top: 1.5rem;
-        }
-        
-        .about-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            padding: 1rem 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 1.05rem;
-            color: var(--text);
-        }
-        
-        .about-info-card {
-            background: var(--primary-blue);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-        }
-        
-        .info-card-header {
-            background: #003060;
-            padding: 1.5rem 2rem;
-            border-bottom: 3px solid var(--white);
-        }
-        
-        .info-card-header h4 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.1rem;
-            letter-spacing: 0.5px;
-            color: var(--white);
-            font-weight: 600;
-        }
-        
-        .info-card-body {
-            padding: 2rem;
-        }
-        
-        .info-row {
-            display: flex;
-            align-items: flex-start;
-            padding: 1rem 0;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        .info-row:last-child { border-bottom: none; }
-        
-        .info-row-text h5 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.8rem;
-            letter-spacing: 0.5px;
-            color: rgba(255,255,255,0.6);
-            text-transform: uppercase;
-            margin-bottom: 0.25rem;
-            font-weight: 600;
-        }
-        
-        .info-row-text p {
-            font-size: 1rem;
-            color: var(--white);
-            font-weight: 300;
-        }
-
-        /* SERVICES */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-        
-        .service-card {
-            background: var(--white);
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: all 0.3s;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .service-card:hover {
-            border-color: var(--primary-blue);
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lift);
-        }
-        
-        .sc-head {
-            background: var(--primary-blue);
-            padding: 2rem 1.5rem;
-            position: relative;
-        }
-        
-        .sc-head h3 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.1rem;
-            color: var(--white);
-            font-weight: 600;
-        }
-        
-        .sc-body {
-            padding: 1.5rem;
-            flex: 1;
-        }
-        
-        .sc-body p {
-            font-size: 1rem;
-            color: var(--muted);
-            line-height: 1.7;
-            margin-bottom: 1rem;
-            font-weight: 400;
-        }
-        
-        .sc-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-        
-        .tag {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.75rem;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            padding: 0.35rem 0.85rem;
-            border-radius: 4px;
-            background: var(--off-white);
-            color: var(--primary-blue);
-            border: 1px solid var(--border);
-            font-weight: 500;
-        }
-
-        /* PROJECT GALLERY STYLES */
-        .project-section-tabs {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2.5rem;
-            border-bottom: 3px solid var(--border);
-            padding-bottom: 1rem;
-        }
-
-        .project-tab {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            padding: 0.75rem 1.5rem;
-            border: 2px solid transparent;
-            background: transparent;
-            color: var(--muted);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border-radius: 6px 6px 0 0;
-        }
-
-        .project-tab:hover {
-            color: var(--primary-blue);
-            border-bottom: 3px solid var(--primary-blue);
-        }
-
-        .project-tab.active {
-            color: var(--white);
-            background: var(--primary-blue);
-            border-color: var(--primary-blue);
-        }
-
-        .project-section-content {
-            display: none;
-        }
-
-        .project-section-content.active {
-            display: block;
-            animation: fadeIn 0.4s ease;
-        }
-
-        /* DATA SCIENCE PROJECTS */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .gallery-item {
-            background: var(--white);
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: all 0.3s;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .gallery-item:hover {
-            border-color: var(--primary-blue);
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lift);
-        }
-
-        /* IMPLEMENTED PROJECTS */
-        .implemented-projects-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 3rem;
-        }
-
-        .implemented-project-card {
-            background: var(--white);
-            border: 3px double var(--primary-blue);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 16px rgba(0, 64, 128, 0.1);
-            transition: all 0.3s ease;
-        }
-
-        .implemented-project-card:hover {
-            box-shadow: var(--shadow-lift);
-            transform: translateY(-3px);
-        }
-
-        .project-header {
-            background: var(--primary-blue);
-            color: var(--white);
-            padding: 2rem;
-            border-bottom: 3px solid var(--border);
-        }
-
-        .project-header h3 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.5px;
-        }
-
-        .project-year {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 0.5rem;
-        }
-
-        .project-body {
-            padding: 2rem;
-        }
-
-        .project-overview {
-            margin-bottom: 2rem;
-        }
-
-        .project-overview h4 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.1rem;
-            color: var(--primary-blue);
-            margin-bottom: 0.75rem;
-            border-bottom: 2px solid var(--primary-blue);
-            padding-bottom: 0.5rem;
-            display: inline-block;
-            font-weight: 600;
-        }
-
-        .project-overview p {
-            font-size: 1rem;
-            color: var(--text);
-            line-height: 1.8;
-            margin-bottom: 1rem;
-            text-align: justify;
-        }
-
-        .project-icf-role {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e7f3ff 100%);
-            border-left: 4px solid var(--primary-blue);
-            padding: 1.5rem;
-            border-radius: 6px;
-            margin-bottom: 2rem;
-        }
-
-        .project-icf-role h4 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1rem;
-            color: var(--primary-blue);
-            margin-bottom: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-        }
-
-        .project-icf-role p {
-            font-size: 0.95rem;
-            color: var(--text);
-            line-height: 1.7;
-            margin: 0;
-        }
-
-        .project-icf-role ul {
-            list-style: none;
-            margin: 0.75rem 0 0 0;
-            padding: 0;
-        }
-
-        .project-icf-role li {
-            font-size: 0.95rem;
-            color: var(--text);
-            margin-bottom: 0.5rem;
-            padding-left: 1.5rem;
-            position: relative;
-        }
-
-        .project-icf-role li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--primary-blue);
-            font-weight: bold;
-        }
-
-        .project-gallery {
-            margin-top: 2rem;
-        }
-
-        .project-gallery h4 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1rem;
-            color: var(--primary-blue);
-            margin-bottom: 1.25rem;
-            border-bottom: 2px solid var(--primary-blue);
-            padding-bottom: 0.5rem;
-            display: inline-block;
-            font-weight: 600;
-        }
-
-        .project-images-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-        }
-
-        .project-image-item {
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            background: #f8f9fa;
-        }
-
-        .project-image-item:hover {
-            border-color: var(--primary-blue);
-            box-shadow: 0 6px 16px rgba(0, 64, 128, 0.15);
-            transform: translateY(-2px);
-        }
-
-        .project-image-container {
-            width: 100%;
-            aspect-ratio: 4/3;
-            background: linear-gradient(145deg, #e6f0ff, #b3c7e6);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-bottom: 3px solid var(--primary-blue);
-        }
-
-        .project-image-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .project-image-caption {
-            padding: 0.75rem;
-            text-align: center;
-            background: var(--white);
-        }
-
-        .project-image-caption p {
-            font-size: 0.85rem;
-            color: var(--muted);
-            margin: 0;
-            font-weight: 400;
-        }
-
-        /* GALLERY FILTER */
-        .gallery-filter {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-            margin-bottom: 2.5rem;
-        }
-        
-        .gfilter-btn {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.85rem;
-            letter-spacing: 0.5px;
-            padding: 0.65rem 1.5rem;
-            border: 2px solid var(--border);
-            border-radius: 6px;
-            background: var(--white);
-            color: var(--muted);
-            cursor: pointer;
-            transition: all 0.3s;
-            font-weight: 500;
-        }
-        
-        .gfilter-btn:hover,
-        .gfilter-btn.active {
-            border-color: var(--primary-blue);
-            background: var(--primary-blue);
-            color: var(--white);
-        }
-
-        .gallery-intro {
-            font-size: 1.05rem;
-            color: var(--muted);
-            margin-bottom: 2rem;
-            border-left: 4px solid var(--primary-blue);
-            padding-left: 1.5rem;
-            font-weight: 400;
-        }
-        
-        /* IMAGES SECTION */
-        .images-simple-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2.5rem;
-            margin-top: 2rem;
-        }
-
-        .image-card {
-            background: var(--white);
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: all 0.3s;
-        }
-
-        .image-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lift);
-            border-color: var(--primary-blue);
-        }
-
-        .image-container {
-            width: 100%;
-            aspect-ratio: 4/3;
-            background: linear-gradient(145deg, #e6f0ff, #b3c7e6);
-            overflow: hidden;
-            border-bottom: 3px solid var(--primary-blue);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .image-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            background: linear-gradient(145deg, #e6f0ff, #b3c7e6);
-            display: block;
-        }
-
-        .image-info {
-            padding: 1.5rem;
-        }
-
-        .image-info h4 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--primary-blue);
-            margin-bottom: 0.5rem;
-        }
-
-        .image-info p {
-            font-size: 1rem;
-            color: var(--muted);
-            line-height: 1.6;
-            font-weight: 400;
-            margin: 0;
-        }
-
-
-        /* TOOLS */
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
-        }
-        
-        .tool-card {
-            background: var(--white);
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        .tool-card:hover {
-            border-color: var(--primary-blue);
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-lift);
-        }
-        
-        .tc-head {
-            background: var(--primary-blue);
-            padding: 1.5rem 1rem;
-        }
-        
-        .tc-head h3 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.95rem;
-            color: var(--white);
-            font-weight: 600;
-        }
-        
-        .tc-body {
-            padding: 1.25rem;
-        }
-        
-        .tc-body p {
-            font-size: 0.9rem;
-            color: var(--muted);
-            line-height: 1.6;
-            margin-bottom: 1rem;
-            font-weight: 400;
-        }
-        
-        .tc-status {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.75rem;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            color: #10b981;
-            font-weight: 500;
-        }
-        
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #10b981;
-        }
-
-        /* CONTACT */
-        .contact-layout {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 3rem;
-        }
-        
-        .contact-info-block h3 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.75rem;
-            color: var(--primary-blue);
-            margin-bottom: 1rem;
-            border-bottom: 3px solid var(--primary-blue);
-            display: inline-block;
-            padding-bottom: 0.5rem;
-        }
-        
-        .contact-info-block > p {
-            color: var(--muted);
-            font-size: 1.05rem;
-            line-height: 1.8;
-            margin-bottom: 2rem;
-            font-weight: 400;
-        }
-        
-        .contact-detail {
-            display: flex;
-            align-items: flex-start;
-            padding: 1.25rem;
-            background: var(--white);
-            border: 2px solid var(--border);
-            border-left: 5px solid var(--primary-blue);
-            border-radius: 0 8px 8px 0;
-            margin-bottom: 1rem;
-            transition: all 0.3s;
-        }
-        
-        .contact-detail:hover {
-            transform: translateX(5px);
-            box-shadow: var(--shadow);
-        }
-        
-        .cd-text h5 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.8rem;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: 0.35rem;
-            font-weight: 600;
-        }
-        
-        .cd-text p {
-            font-size: 1rem;
-            color: var(--text);
-            font-weight: 400;
-        }
-
-        .form-wrapper {
-            background: var(--white);
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-        }
-        
-        .form-head {
-            background: var(--primary-blue);
-            padding: 1.5rem 2rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-        
-        .form-head h4 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.25rem;
-            color: var(--white);
-            font-weight: 600;
-        }
-        
-        .form-body {
-            padding: 2rem;
-        }
-        
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.25rem;
-        }
-        
-        .form-group {
-            margin-bottom: 1.25rem;
-        }
-        
-        .form-group label {
-            display: block;
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.85rem;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            color: var(--text);
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-        
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 0.9rem 1.25rem;
-            border: 2px solid var(--border);
-            border-radius: 6px;
-            font-family: 'Oswald', sans-serif;
-            font-size: 1rem;
-            color: var(--text);
-            background: var(--off-white);
-            transition: all 0.3s;
-            font-weight: 400;
-        }
-        
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: var(--primary-blue);
-            background: var(--white);
-            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
-        }
-        
-        .form-group textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        /* MODAL */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.85);
-            z-index: 900;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .modal-overlay.open {
-            display: flex;
-            animation: modalFadeIn 0.3s ease;
-        }
-        
-        @keyframes modalFadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        
-        .modal-box {
-            background: var(--white);
-            width: 95vw;
-            height: 95vh;
-            max-width: 1400px;
-            border-radius: 10px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
-            border: 3px solid var(--primary-blue);
-            animation: modalSlideIn 0.35s ease;
-        }
-        
-        @keyframes modalSlideIn {
-            from { transform: scale(0.96) translateY(-20px); opacity: 0; }
-            to { transform: scale(1) translateY(0); opacity: 1; }
-        }
-        
-        .modal-head {
-            background: var(--primary-blue);
-            padding: 1rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 3px solid var(--white);
-            flex-shrink: 0;
-        }
-        
-        .modal-head-title {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--white);
-        }
-        
-        .modal-head-actions {
-            display: flex;
-            gap: 0.75rem;
-            align-items: center;
-        }
-        
-        .modal-action-btn {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.85rem;
-            padding: 0.6rem 1.25rem;
-            border-radius: 6px;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        
-        .btn-open-tab {
-            background: var(--white);
-            color: var(--primary-blue);
-        }
-        
-        .btn-open-tab:hover {
-            background: var(--off-white);
-        }
-        
-        .btn-close-modal {
-            background: rgba(255,255,255,0.1);
-            color: var(--white);
-            font-size: 1.1rem;
-            padding: 0.6rem 1rem;
-        }
-        
-        .btn-close-modal:hover {
-            background: rgba(255,100,100,0.3);
-        }
-        
-        .modal-iframe {
-            flex: 1;
-            border: none;
-            width: 100%;
-        }
-        
-        .modal-loading {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            gap: 1.5rem;
-        }
-        
-        .spin {
-            width: 50px;
-            height: 50px;
-            border: 4px solid var(--border);
-            border-top-color: var(--primary-blue);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
-        
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* FOOTER */
-        footer {
-            background: var(--primary-blue);
-            border-top: 3px solid var(--white);
-            padding: 1rem 2rem;
-        }
-        
-        .footer-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 2rem;
-        }
-        
-        .footer-left p,
-        .footer-right p {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.7);
-            font-weight: 400;
-            margin: 0;
-        }
-        
-        .footer-center {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-        
-        .footer-center a {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.85);
-            text-decoration: none;
-            transition: color 0.3s;
-            font-weight: 400;
-        }
-        
-        .footer-center a:hover {
-            color: var(--white);
-        }
-        
-        .footer-divider {
-            color: rgba(255,255,255,0.4);
-            font-size: 0.85rem;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 1100px) {
-            .project-images-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .services-grid, .gallery-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .about-strip-inner {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 900px) {
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-            .contact-layout {
-                grid-template-columns: 1fr;
-            }
-            .header-stats {
-                display: none;
-            }
-            .footer-content {
-                flex-direction: column;
-                text-align: center;
-                gap: 1rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                gap: 1rem;
-                align-items: flex-start;
-                padding: 1.25rem;
-            }
-            
-            .brand {
-                width: 100%;
-            }
-            
-            .brand-logo {
-                width: 60px;
-                height: 60px;
-            }
-            
-            .brand-text h1 {
-                font-size: 1.25rem;
-            }
-            
-            .brand-text p {
-                font-size: 0.85rem;
-            }
-            
-            .section-inner {
-                padding: 2rem 1.25rem;
-            }
-            
-            .services-grid, .gallery-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .about-strip-inner {
-                grid-template-columns: 1fr;
-            }
-            
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-            
-            .hero-content h1 {
-                font-size: 2rem;
-            }
-            
-            .hero-content p {
-                font-size: 1rem;
-                text-align: left;
-            }
-            
-            .nav-inner {
-                flex-wrap: wrap;
-                justify-content: flex-start;
-            }
-            
-            .nav-tab {
-                padding: 0.85rem 1.25rem;
-                font-size: 0.85rem;
-                flex: 1 1 auto;
-            }
-            
-            .mobile-nav-toggle {
-                display: flex;
-                margin-left: auto;
-            }
-            
-            .nav-inner.collapsed .nav-tab:not(.active) {
-                display: none;
-            }
-            
-            .footer-center {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-            
-            .footer-divider {
-                display: none;
-            }
-
-            .project-images-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c6693">
+<title>Informatics Consultancy Firm, Sierra Leone (ICF-SL)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--line:#d5e0eb;--ink:#0b2540;--muted:#3a5675;--dhis:#2c6693;--dhis2:#1565c0;--dhis3:#0d47a1;--frame:#009E73;--appw:560px;--navy:#1f3a93}
+*,*::before,*::after{box-sizing:border-box}
+html{background:#dfe6ee}
+body{margin:0;color:var(--ink);font:400 15px/1.5 Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+svg.u{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.v-tablet{--appw:900px}
+body.v-desktop{--appw:1240px}
+
+/* header, frame and footer: same design as the Staff Roles app */
+.appbar{position:sticky;top:0;z-index:20;max-width:var(--appw);margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px;background:var(--dhis);border-bottom:6px solid var(--frame)}
+.icflogo{width:118px;height:66px;border-radius:14px;background:#fff;object-fit:contain;padding:4px 8px;flex:0 0 auto}
+.ctx{flex:1;min-width:0;line-height:1.2}
+.ctx b{display:block;font-size:20px;color:#fff;font-weight:700}
+.ctx small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#fff;font-weight:500;opacity:.95;margin-top:4px}
+.dot{width:9px;height:9px;border-radius:50%;background:#4ade80;flex:0 0 auto}
+.menubtn{display:flex;align-items:center;gap:6px;flex:0 0 auto;background:#fff;color:var(--dhis3);font-weight:700;font-size:14px;padding:9px 12px;border-radius:12px}
+.menubtn svg.u{width:20px;height:20px}
+.frame{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(var(--appw),100%);border-left:6px solid var(--frame);border-right:6px solid var(--frame);pointer-events:none;z-index:15}
+.foot{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(var(--appw),100%);z-index:20;background:var(--dhis);color:#fff;text-align:center;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px));border-top:6px solid var(--frame);display:flex;flex-direction:column;gap:2px}
+.foot .f1{font-weight:700;font-size:clamp(11px,3.1vw,14px)}
+.foot .f2{font-size:clamp(10.5px,3vw,12.5px);opacity:.92}
+main{max-width:var(--appw);min-height:100vh;margin:0 auto;background:var(--bg);padding:14px 16px 120px}
+body.v-desktop main,body.v-tablet main{padding-left:24px;padding-right:24px}
+
+/* section switch */
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs::after{content:"";flex:0 0 6px}
+.tab{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:10px;font-weight:700;font-size:14.5px;color:var(--dhis3);white-space:nowrap}
+.tab.on{background:var(--dhis2);color:#fff}
+.lh{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--dhis3);margin:16px 2px 10px}
+.lh::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--dhis2),transparent)}
+.intro{margin:0 2px 10px;color:var(--muted);font-size:14px}
+
+/* feature card (same as the CEO card) */
+.ceo{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:18px;padding:14px;margin-top:12px}
+.ceo img{width:110px;height:96px;border-radius:16px;object-fit:contain;flex:0 0 auto;border:3px solid var(--frame);background:#fff;padding:4px}
+.ceo small{display:block;font-size:11.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--frame)}
+.ceo b{display:block;font-size:19px;line-height:1.25}
+.ceo span{display:block;color:var(--muted);font-size:13.5px}
+.ceo .acts{margin-top:8px}
+
+/* summary boxes */
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.sum div{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:center;padding:8px 2px}
+.sum b{display:block;font-size:21px;line-height:1.1;color:var(--dhis3);font-weight:900}
+.sum span{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+
+/* numbered cards (same as the role cards) */
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+body.v-tablet .grid{grid-template-columns:repeat(2,1fr)}
+body.v-desktop .grid{grid-template-columns:repeat(3,1fr)}
+.grid > div[data-cat]{display:flex}
+.grid > div[data-cat] > .role{flex:1}
+.role{display:flex;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rno{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--dhis3);color:#fff}
+.rno small{font-size:10px;font-weight:700;letter-spacing:.12em;opacity:.85}
+.rno b{font-size:24px;font-weight:900;line-height:1}
+.rbody{flex:1;min-width:0;padding:12px;display:flex;flex-direction:column}
+.rbody h3{margin:0;font-size:16px;line-height:1.3}
+.rbody p{margin:3px 0 8px;font-size:13.5px;color:var(--muted);line-height:1.4}
+.rbody .acts{margin-top:auto}
+.people{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#eef2f6;color:var(--ink)}
+.pill.live{background:#dcfce7;color:#166534}
+.pill.year{background:#e0f2fe;color:#075985}
+.thumb{width:100%;aspect-ratio:4/3;border-radius:10px;background:#dbe7f3;display:flex;align-items:center;justify-content:center;color:var(--dhis3);overflow:hidden;margin-bottom:8px}
+.thumb img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.thumb:has(img){background:#f4f7fa}
+.thumb svg.u{width:30px;height:30px;opacity:.55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;background:var(--dhis2);color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+.btn.sec{background:#fff;color:var(--dhis2);border:1.5px solid var(--dhis2)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* panels */
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.panel h3{font-size:16.5px;color:var(--navy);margin:0 0 6px}
+.panel p{margin:0 0 10px;font-size:14px;line-height:1.55}
+.split{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+body.v-tablet .split,body.v-desktop .split{grid-template-columns:1.4fr 1fr}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.kv b{color:var(--muted);font-weight:700}
+.kv span{word-break:break-word}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checks li{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;font-size:14px}
+.checks li .n{flex:0 0 28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--dhis3);color:#fff}
+.checks li .n svg.u{width:15px;height:15px;stroke-width:3}
+.f{display:block;margin-bottom:12px}
+.f span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:#fff;font-size:15px}
+.f textarea{min-height:100px;resize:vertical}
+.fg2{display:grid;grid-template-columns:1fr;gap:0 10px}
+body.v-tablet .fg2,body.v-desktop .fg2{grid-template-columns:1fr 1fr}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 2px 10px}
+.chip{font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--dhis3)}
+.chip.on{background:var(--dhis2);border-color:var(--dhis2);color:#fff}
+
+/* full page view (same as the role profile) */
+.sheet{position:fixed;inset:0;z-index:40;background:#5f6b78;display:none;flex-direction:column}
+.sheet.on{display:flex}
+.vbar{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:var(--dhis);border-bottom:4px solid var(--frame);color:#fff;flex:0 0 auto}
+.vback{display:flex;align-items:center;gap:4px;color:#fff;font-weight:700;font-size:15px;padding:8px 10px;border-radius:10px;border:2px solid #fff;background:rgba(255,255,255,.12)}
+.vtitle{flex:1;min-width:0;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vext{display:none;align-items:center;gap:6px;color:var(--dhis3);background:#fff;font-weight:700;font-size:14px;padding:8px 12px;border-radius:10px;text-decoration:none}
+.vscroll{flex:1;overflow:auto;padding:16px 10px 40px}
+.vframe{flex:1;border:0;width:100%;background:#fff;display:none}
+.vload{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;font-weight:700;letter-spacing:.1em;font-size:13px}
+.spin{width:42px;height:42px;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.paper{background:#fff;width:100%;max-width:794px;margin:0 auto;padding:24px 26px 30px;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.phead{display:flex;gap:16px;align-items:center;border-bottom:3px solid var(--navy);padding-bottom:14px;margin-bottom:14px}
+.phead .av{width:96px;height:96px;border-radius:18px;border:3px solid var(--frame);background:#dbe7f3;color:var(--dhis3);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.phead .av svg.u{width:40px;height:40px;stroke-width:1.8}
+.phead small{display:block;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--frame)}
+.phead h2{margin:2px 0;font-size:22px;line-height:1.2}
+.phead span{display:block;color:var(--muted);font-size:14px}
+.paper h3{font-size:16.5px;color:var(--navy);margin:16px 0 6px}
+.paper ul{margin:0 0 10px;padding-left:22px}.paper li{margin-bottom:5px}
+.paper p{margin:0 0 10px;line-height:1.6}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shot .thumb{margin:0;border-radius:0;aspect-ratio:4/3}
+.shot p{margin:0;padding:6px 8px;font-size:12.5px;color:var(--muted);text-align:center}
+.bigpic{border-radius:12px;overflow:hidden;background:#dbe7f3;display:flex;align-items:center;justify-content:center;min-height:240px;color:var(--dhis3)}
+.bigpic img{width:100%;height:auto;max-height:75vh;object-fit:contain;display:block}
+.bigpic svg.u{width:44px;height:44px;opacity:.5}
+
+/* menu */
+.menu{position:fixed;inset:0;z-index:70;background:rgba(11,37,64,.35);display:none}
+.menu.on{display:block}
+.mpanel{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:min(340px,calc(100vw - 20px));max-height:calc(100vh - 20px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.3);border-top:6px solid var(--frame);padding:6px 12px 14px}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mhead b{font-size:17px;color:var(--dhis3)}
+.mclose{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:10px;color:var(--dhis3)}
+.msec{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--dhis3);margin:12px 2px 6px}
+.views{display:flex;gap:6px;background:#eef2f6;border-radius:12px;padding:5px}
+.vw{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:10px;font-size:12px;font-weight:700;color:var(--dhis3)}
+.vw svg.u{width:20px;height:20px}
+.vw.on{background:var(--dhis2);color:#fff}
+.mi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px;border-radius:10px;font-size:14px;line-height:1.3}
+.mi:hover{background:#e3eef9}
+.mi .n{flex:0 0 32px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--dhis3);color:#fff;font-weight:900;font-size:13px}
+.mi .n svg.u{width:16px;height:16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--dhis3);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;display:none;z-index:80;max-width:min(520px,90vw);text-align:center}
+/* badges, password dialog, inbox */
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#dc2626;color:#fff;font-size:12px;font-weight:900;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.menubtn{position:relative}
+.menubtn .badge{position:absolute;top:-7px;right:-7px;border:2px solid #fff}
+.tab .badge{margin-left:2px}
+.pill.lock{background:#fef3c7;color:#92400e}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(11,37,64,.45);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.mbox{background:#fff;width:min(460px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;border-top:6px solid var(--frame);padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+@media (min-width:700px){.modal{align-items:center}.mbox{border-radius:18px}}
+.err{color:#b91c1c;font-weight:700;font-size:13.5px;margin:-4px 0 10px}
+.inbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.inbar .grow{flex:1}
+.msgs{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.msg{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:12px;border-bottom:1px solid var(--line);background:#fff}
+.msg:last-child{border-bottom:0}
+.msg:hover{background:#f4f8fc}
+.msg .udot{width:10px;height:10px;border-radius:50%;background:transparent;margin-top:6px;flex:0 0 auto}
+.msg.unread{background:#eef5ff}
+.msg.unread .udot{background:var(--dhis2)}
+.msg .mm{flex:1;min-width:0}
+.msg .top{display:flex;gap:8px;align-items:baseline}
+.msg .who{flex:1;min-width:0;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg.unread .who,.msg.unread .subj{font-weight:900}
+.msg .when{font-size:12px;color:var(--muted);white-space:nowrap}
+.msg .subj{font-size:13.5px;color:var(--ink)}
+.msg .snip{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.st.Unread{background:#dbeafe;color:#1e40af}.st.Read{background:#eef2f6;color:#334155}.st.Replied{background:#dcfce7;color:#166534}
+.msgbody{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14.5px;line-height:1.6}
+.sentreply{white-space:pre-wrap;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px;font-size:14px}
+[hidden]{display:none!important}
+@media (max-width:420px){.appbar .menubtn span{display:none}.appbar .menubtn{padding:10px}.icflogo{width:96px;height:56px}.ctx b{font-size:17px}.sum span{font-size:10px}.ceo{flex-direction:column;align-items:flex-start}.paper{padding:18px 16px 24px}.phead .av{width:72px;height:72px}.shots{grid-template-columns:1fr 1fr}.vext span{display:none}}
+</style>
 </head>
 <body>
 
-<!-- HEADER -->
-<header>
-    <div class="brand">
-        <div class="brand-logo">
-            <img src="ICF-SL.jpg" alt="ICF Logo">
-        </div>
-        <div class="brand-text">
-            <h1>Informatics Consultancy Firm</h1>
-            <p>Data-Driven Solutions for Health and Development — Sierra Leone</p>
-        </div>
-    </div>
-    <div class="header-stats">
-        <div class="hstat">
-            <div class="hstat-num">50+</div>
-            <div class="hstat-label">Staff</div>
-        </div>
-        <div class="hstat">
-            <div class="hstat-num">10+</div>
-            <div class="hstat-label">Projects</div>
-        </div>
-        <div class="hstat">
-            <div class="hstat-num">2+</div>
-            <div class="hstat-label">Years</div>
-        </div>
-        <div class="hstat">
-            <div class="hstat-num">6</div>
-            <div class="hstat-label">Tools Built</div>
-        </div>
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.01"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 9"/></symbol>
+  <symbol id="tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.6-.6-.6-2.6z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></symbol>
+  <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13"/><path d="M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+  <symbol id="brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 0V6a2 2 0 0 0-3-2z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 0"/></symbol>
+  <symbol id="device" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="net" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/></symbol>
+  <symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></symbol>
+  <symbol id="merge" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="6" rx="1.5"/><rect x="3" y="14" width="8" height="6" rx="1.5"/><path d="M11 7h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3"/><path d="M16 12h5"/></symbol>
+  <symbol id="outlier" viewBox="0 0 24 24"><path d="M4 20h16"/><circle cx="6" cy="15" r="1.3"/><circle cx="10" cy="14" r="1.3"/><circle cx="14" cy="15.5" r="1.3"/><circle cx="18" cy="5" r="1.8"/></symbol>
+  <symbol id="match" viewBox="0 0 24 24"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3"/><path d="M20 16H6l3 3"/></symbol>
+  <symbol id="gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.6 7 9 4-1.4 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.4 3.6 5.2"/></symbol>
+  <symbol id="idcard" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.5-1.6 1.7-2.4 3.2-2.4s2.7.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="inbox" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+</svg>
+
+<header class="appbar">
+  <img class="icflogo" alt="Informatics Consultancy Firm (ICF-SL) logo" src="ICF-SL.jpg">
+  <div class="ctx"><b>Informatics Consultancy Firm</b><small><i class="dot"></i><span id="ctxSub">Sierra Leone, established 2023</span></small></div>
+  <button class="menubtn" id="menuBtn" aria-label="Menu"><svg class="u"><use href="#grid"/></svg><span>Menu</span><i class="badge" data-badge hidden></i></button>
 </header>
 
-<!-- NAVIGATION -->
-<nav>
-    <div class="nav-inner" id="navInner">
-        <button class="nav-tab active" onclick="navigate('home')" data-section="home">
-            Home
-        </button>
-        <button class="nav-tab" onclick="navigate('about')" data-section="about">
-            About ICF
-        </button>
-        <button class="nav-tab" onclick="navigate('services')" data-section="services">
-            Services
-        </button>
-        <button class="nav-tab" onclick="navigate('gallery')" data-section="gallery">
-            Projects
-        </button>
-        <button class="nav-tab" onclick="navigate('images')" data-section="images">
-            Images
-        </button>
-        <button class="nav-tab" onclick="navigate('tools')" data-section="tools">
-            Software Tools
-        </button>
-        <button class="nav-tab" onclick="navigate('contact')" data-section="contact">
-            Contact
-        </button>
-        <button class="mobile-nav-toggle" id="mobileToggle" onclick="toggleMobileNav()">
-            ☰
-        </button>
-    </div>
-</nav>
+<main>
+  <div class="tabs" role="tablist" id="tabs"></div>
 
-<!-- HOME SECTION -->
-<div class="page-section active" id="section-home">
-    <div class="home-hero">
-        <div class="home-hero-inner">
-            <div class="hero-content">
-                <div class="kicker">
-                    Sierra Leone — West Africa
-                </div>
-                <h1>Transforming Data into Strategic Intelligence</h1>
-                
-                <p><strong>INFORMATICS CONSULTANCY FIRM – SIERRA LEONE (ICF-SL)</strong>, established in 2023, is a health informatics company duly registered and operating in the Republic of Sierra Leone, specializing in health information systems, data analytics, malaria surveillance, and digital health solutions, with its principal office located in Freetown, Sierra Leone.</p>
-                
-                <p>ICF-SL possesses specialized expertise in health informatics, DHIS2 implementation, malaria epidemiology, data science, and the development of digital health solutions tailored to the needs of National Malaria Programmes and other health sector stakeholders.</p>
-                
-                <p>Since our establishment in 2023, ICF-SL has successfully delivered critical technical assistance to the National Malaria Control Programme (NMCP), demonstrating proven capability and establishing a foundation of trust and collaboration. Our multidisciplinary team of statisticians, data scientists, epidemiologists, and software engineers delivers cutting-edge solutions that drive evidence-based decision-making across Sierra Leone and West Africa.</p>
-                
-                <div class="hero-actions">
-                    <button class="btn btn-white" onclick="navigate('gallery')">
-                        View Our Projects
-                    </button>
-                    <button class="btn btn-outline" onclick="navigate('tools')">
-                        Explore Tools
-                    </button>
-                </div>
-            </div>
-        </div>
+  <!-- HOME -->
+  <section id="p-home">
+    <div class="ceo">
+      <img src="ICF-SL.jpg" alt="ICF-SL logo">
+      <div>
+        <small>Sierra Leone, West Africa</small>
+        <b>Transforming Data into Strategic Intelligence</b>
+        <span>Health information systems, data analytics, malaria surveillance and digital health solutions for National Malaria Programmes and health sector partners.</span>
+        <div class="acts"><button class="btn" data-go="projects"><svg class="u"><use href="#folder"/></svg>View Our Projects</button><button class="btn sec" data-go="tools"><svg class="u"><use href="#tool"/></svg>Explore Tools</button></div>
+      </div>
     </div>
+    <div class="sum">
+      <div><b>50+</b><span>Staff</span></div>
+      <div><b>10+</b><span>Projects</span></div>
+      <div><b>2+</b><span>Years</span></div>
+      <div><b>8</b><span>Tools Built</span></div>
+    </div>
+    <div class="lh">What we do</div>
+    <div class="grid" id="homeGrid"></div>
+    <div class="lh">Who we are</div>
+    <div class="panel">
+      <p><strong>INFORMATICS CONSULTANCY FIRM, SIERRA LEONE (ICF-SL)</strong>, established in 2023, is a health informatics company duly registered and operating in the Republic of Sierra Leone, specializing in health information systems, data analytics, malaria surveillance, and digital health solutions, with its principal office located in Freetown, Sierra Leone.</p>
+      <p>Since our establishment in 2023, ICF-SL has successfully delivered critical technical assistance to the National Malaria Control Programme (NMCP), demonstrating proven capability and establishing a foundation of trust and collaboration.</p>
+      <div class="acts"><button class="btn sec" data-go="about"><svg class="u"><use href="#info"/></svg>About ICF</button></div>
+    </div>
+  </section>
 
-    <div class="about-strip">
-        <div class="about-strip-inner">
-            <div class="about-card" onclick="navigate('services')">
-                <h3>Predictive Analytics</h3>
-                <p>Advanced ML models for forecasting, risk assessment and strategic planning.</p>
-            </div>
-            <div class="about-card" onclick="navigate('services')">
-                <h3>Geospatial Analysis</h3>
-                <p>Mapping, spatial modeling and GIS-based decision support systems.</p>
-            </div>
-            <div class="about-card" onclick="navigate('services')">
-                <h3>Health Analytics</h3>
-                <p>Epidemiological modeling, disease surveillance and public health data.</p>
-            </div>
-            <div class="about-card" onclick="navigate('services')">
-                <h3>Research, Training & Capacity Building</h3>
-                <p>R, Python and data science workshops for organizations.</p>
-            </div>
+  <!-- ABOUT -->
+  <section id="p-about" hidden>
+    <div class="lh">About Informatics Consultancy Firm</div>
+    <div class="split">
+      <div class="panel">
+        <h3>Who We Are</h3>
+        <p><strong>INFORMATICS CONSULTANCY FIRM, SIERRA LEONE (ICF-SL)</strong>, established in 2023, is a health informatics company duly registered and operating in the Republic of Sierra Leone, specializing in health information systems, data analytics, malaria surveillance, and digital health solutions, with its principal office located in Freetown, Sierra Leone.</p>
+        <p>ICF-SL possesses specialized expertise in health informatics, DHIS2 implementation, malaria epidemiology, data science, and the development of digital health solutions tailored to the needs of National Malaria Programmes and other health sector stakeholders.</p>
+        <p>Since our establishment in 2023, ICF-SL has successfully delivered critical technical assistance to the National Malaria Control Programme (NMCP), demonstrating proven capability and establishing a foundation of trust and collaboration. Our multidisciplinary team of statisticians, data scientists, epidemiologists, and software engineers delivers solutions that drive evidence based decision making across Sierra Leone and West Africa.</p>
+        <h3>Our Expertise</h3>
+        <ul class="checks" id="checks"></ul>
+      </div>
+      <div class="panel">
+        <h3>Organisation Profile</h3>
+        <div class="kv">
+          <b>Organisation</b><span>Informatics Consultancy Firm (ICF-SL)</span>
+          <b>Established</b><span>2023</span>
+          <b>Location</b><span>10 Krootown Road, Freetown, Sierra Leone</span>
+          <b>Team Size</b><span>50+ expert analysts and scientists</span>
+          <b>Specialisation</b><span>Health Informatics, Data Science, Malaria Surveillance</span>
+          <b>Email</b><span>info@informaticsconsultancyfirm.com</span>
+          <b>Phone</b><span>+232 76 114224</span>
         </div>
+        <h3 style="margin-top:14px">Core Technologies</h3>
+        <div class="people"><span class="pill">DHIS2</span><span class="pill">R</span><span class="pill">Python</span><span class="pill">GIS</span><span class="pill">TensorFlow</span><span class="pill">SQL</span></div>
+      </div>
     </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="p-services" hidden>
+    <div class="lh">Services we provide</div>
+    <p class="intro">Comprehensive health informatics and data science solutions.</p>
+    <div class="grid" id="svcGrid"></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="p-projects" hidden>
+    <div class="lh">Implemented projects</div>
+    <p class="intro">Field implementations and partnerships with the National Malaria Control Programme (NMCP) and Ministry of Health and Sanitation.</p>
+    <div class="grid" id="projGrid"></div>
+    <div class="lh">Data science projects</div>
+    <div class="chips">
+      <button class="chip on" data-f="all">All Projects</button>
+      <button class="chip" data-f="health">Health Analytics</button>
+      <button class="chip" data-f="ml">Machine Learning</button>
+    </div>
+    <div class="grid" id="dsGrid"></div>
+  </section>
+
+  <!-- IMAGES -->
+  <section id="p-images" hidden>
+    <div class="lh">Images gallery</div>
+    <p class="intro">Visual showcase of our projects, team, and impact since 2023.</p>
+    <div class="grid" id="photoGrid"></div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="p-tools" hidden>
+    <div class="lh">Software tools we have built</div>
+    <p class="intro">Open source and custom digital health tools for malaria and health programs.</p>
+    <div class="grid" id="toolGrid"></div>
+  </section>
+
+  <!-- OFFICE -->
+  <section id="p-office" hidden>
+    <div class="lh">Office documents</div>
+    <p class="intro">For ICF-SL staff. Each link asks for its password before it opens.</p>
+    <div class="grid" id="officeGrid"></div>
+    <div class="lh">Website messages</div>
+    <div class="grid">
+      <div class="role"><div class="rno"><small>INBOX</small><b><svg class="u" style="width:24px;height:24px"><use href="#inbox"/></svg></b></div>
+        <div class="rbody"><h3>Messages from Get in Touch <i class="badge" data-badge hidden></i></h3><p id="unreadTxt">Messages sent through the contact form, saved in Google Sheets.</p>
+        <div class="people"><span class="pill lock"><svg class="u" style="width:13px;height:13px"><use href="#lock"/></svg>Password</span></div>
+        <div class="acts"><button class="btn" data-inbox="1"><svg class="u"><use href="#inbox"/></svg>Open inbox</button></div></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="p-contact" hidden>
+    <div class="lh">Get in touch</div>
+    <div class="split">
+      <form class="panel" id="msgForm" autocomplete="off">
+        <h3>Send Us a Message</h3>
+        <div class="fg2">
+          <label class="f"><span>Full Name</span><input name="name" maxlength="120" required placeholder="Your full name"></label>
+          <label class="f"><span>Email Address</span><input name="email" type="email" maxlength="160" required placeholder="your@email.com"></label>
+        </div>
+        <div class="fg2">
+          <label class="f"><span>Organisation</span><input name="organisation" maxlength="160" placeholder="Your organisation"></label>
+          <label class="f"><span>Service Interest</span><select name="service"><option value="">Select a service</option><option>Health Information Systems / DHIS2</option><option>Malaria Surveillance and Epidemiology</option><option>Predictive Analytics and Machine Learning</option><option>Digital Health Solutions</option><option>Geospatial Analysis and GIS</option><option>Training and Capacity Building</option></select></label>
+        </div>
+        <label class="f"><span>Message</span><textarea name="message" maxlength="5000" required placeholder="Describe your project or inquiry"></textarea></label>
+        <div class="acts"><button class="btn" type="submit" id="sendBtn"><svg class="u"><use href="#send"/></svg><span>Send Message</span></button></div>
+      </form>
+      <div class="panel">
+        <h3>Contact Information</h3>
+        <p>Our team is ready to help you turn your health data challenges into strategic opportunities.</p>
+        <div class="kv">
+          <b>Head Office</b><span>10 Krootown Road, Freetown, Sierra Leone</span>
+          <b>Phone</b><span><a href="tel:+23276114224">+232 76 114224</a></span>
+          <b>Email</b><span><a href="mailto:mohamed.kanu@informaticsconsultancyfirm.com">mohamed.kanu@informaticsconsultancyfirm.com</a></span>
+          <b>LinkedIn</b><span><a href="https://www.linkedin.com/in/mohamed-sillah-kanu" target="_blank" rel="noopener">mohamed-sillah-kanu</a></span>
+          <b>Established</b><span>2023</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><span class="f1">Informatics Consultancy Firm <span style="margin:0 .45em">|</span> Data Driven Solutions for Health and Development</span><span class="f2">10 Krootown Road, Freetown <span style="margin:0 .35em">|</span> +232 99 725620 <span style="margin:0 .35em">|</span> &copy; 2025 ICF-SL</span></footer>
+<div class="frame" aria-hidden="true"></div>
+
+<!-- full page view -->
+<div class="sheet" id="sheet">
+  <div class="vbar">
+    <button class="vback" id="sBack"><svg class="u"><use href="#back"/></svg><span id="sBackTxt">Back</span></button>
+    <span class="vtitle" id="sTitle"></span>
+    <a class="vext" id="sExt" href="#" target="_blank" rel="noopener"><svg class="u"><use href="#ext"/></svg><span>New tab</span></a>
+  </div>
+  <div class="vscroll" id="sScroll"><article class="paper" id="sPaper"></article></div>
+  <div class="vload" id="sLoad"><div class="spin"></div>LOADING</div>
+  <iframe class="vframe" id="sFrame" title="Viewer"></iframe>
 </div>
 
-<!-- ABOUT SECTION -->
-<div class="page-section" id="section-about">
-    <div class="section-inner">
-        <div class="section-title-bar">
-            <div class="sbar-text">
-                <h2>About Informatics Consultancy Firm</h2>
-                <p>Premier health informatics company based in Sierra Leone</p>
-            </div>
-        </div>
-        <div class="about-grid">
-            <div class="about-text">
-                <h3>Who We Are</h3>
-                <p><strong>INFORMATICS CONSULTANCY FIRM – SIERRA LEONE (ICF-SL)</strong>, established in 2023, is a health informatics company duly registered and operating in the Republic of Sierra Leone, specializing in health information systems, data analytics, malaria surveillance, and digital health solutions, with its principal office located in Freetown, Sierra Leone.</p>
-                
-                <p>ICF-SL possesses specialized expertise in health informatics, DHIS2 implementation, malaria epidemiology, data science, and the development of digital health solutions tailored to the needs of National Malaria Programmes and other health sector stakeholders.</p>
-                
-                <p>Since our establishment in 2023, ICF-SL has successfully delivered critical technical assistance to the National Malaria Control Programme (NMCP), demonstrating proven capability and establishing a foundation of trust and collaboration. Our multidisciplinary team of statisticians, data scientists, epidemiologists, and software engineers delivers cutting-edge solutions that drive evidence-based decision-making across Sierra Leone and West Africa.</p>
-                
-                <ul class="about-list">
-                    <li>✓ Advanced machine learning and statistical modeling</li>
-                    <li>✓ DHIS2 implementation and health information systems strengthening</li>
-                    <li>✓ Malaria surveillance and epidemiological analytics</li>
-                    <li>✓ Custom software and digital health solutions</li>
-                    <li>✓ Geospatial analysis and GIS dashboards</li>
-                    <li>✓ Capacity building and training programs (R & Python)</li>
-                </ul>
-            </div>
-            <div>
-                <div class="about-info-card">
-                    <div class="info-card-header">
-                        <h4>Organisation Profile</h4>
-                    </div>
-                    <div class="info-card-body">
-                        <div class="info-row">
-                            <div class="info-row-text">
-                                <h5>Organisation</h5>
-                                <p>Informatics Consultancy Firm (ICF-SL)</p>
-                            </div>
-                        </div>
-                        <div class="info-row">
-                            <div class="info-row-text">
-                                <h5>Established</h5>
-                                <p>2023</p>
-                            </div>
-                        </div>
-                        <div class="info-row">
-                            <div class="info-row-text">
-                                <h5>Location</h5>
-                                <p>Freetown, Sierra Leone, West Africa</p>
-                            </div>
-                        </div>
-                        <div class="info-row">
-                            <div class="info-row-text">
-                                <h5>Team Size</h5>
-                                <p>50+ expert analysts and scientists</p>
-                            </div>
-                        </div>
-                        <div class="info-row">
-                            <div class="info-row-text">
-                                <h5>Specialisation</h5>
-                                <p>Health Informatics, Data Science, Malaria Surveillance</p>
-                            </div>
-                        </div>
-                        <div class="info-row">
-                            <div class="info-row-text">
-                                <h5>Email</h5>
-                                <p>info@informaticsconsultancyfirm.com</p>
-                            </div>
-                        </div>
-                        <div class="info-row">
-                            <div class="info-row-text">
-                                <h5>Phone</h5>
-                                <p>+232 76 114224</p>
-                            </div>
-                        </div>
-                        <div class="info-row">
-                            <div class="info-row-text">
-                                <h5>Core Technologies</h5>
-                                <p>DHIS2, R, Python, GIS, TensorFlow, SQL</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- menu -->
+<div class="menu" id="menu">
+  <div class="mpanel" role="dialog" aria-label="Menu">
+    <div class="mhead"><b>Menu</b><button class="mclose" id="mClose" aria-label="Close menu"><svg class="u"><use href="#x"/></svg></button></div>
+    <div class="msec">View</div>
+    <div class="views">
+      <button class="vw" data-view="auto"><svg class="u" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Auto</button>
+      <button class="vw" data-view="phone"><svg class="u" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>Phone</button>
+      <button class="vw" data-view="tablet"><svg class="u" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/></svg>Tablet</button>
+      <button class="vw" data-view="desktop"><svg class="u" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8 20.5h8M12 16.5v4"/></svg>Computer</button>
     </div>
+    <div class="msec">Go to</div>
+    <div id="mPages"></div>
+    <div class="msec">Software tools</div>
+    <div id="mTools"></div>
+  </div>
 </div>
-
-<!-- SERVICES SECTION -->
-<div class="page-section" id="section-services">
-    <div class="section-inner">
-        <div class="section-title-bar">
-            <div class="sbar-text">
-                <h2>Services We Provide</h2>
-                <p>Comprehensive health informatics and data science solutions</p>
-            </div>
-        </div>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="sc-head">
-                    <h3>Health Information Systems & DHIS2</h3>
-                </div>
-                <div class="sc-body">
-                    <p>Expert DHIS2 implementation, customization, and support for health programs, including NMCP and other disease control initiatives.</p>
-                    <div class="sc-tags">
-                        <span class="tag">DHIS2</span>
-                        <span class="tag">HMIS</span>
-                        <span class="tag">Integration</span>
-                    </div>
-                </div>
-            </div>
-            <div class="service-card">
-                <div class="sc-head">
-                    <h3>Malaria Surveillance & Epidemiology</h3>
-                </div>
-                <div class="sc-body">
-                    <p>Specialized analytics for malaria control programs, including test positivity rates, incidence mapping, and intervention targeting.</p>
-                    <div class="sc-tags">
-                        <span class="tag">Malaria</span>
-                        <span class="tag">Epi Analysis</span>
-                        <span class="tag">NMCP</span>
-                    </div>
-                </div>
-            </div>
-            <div class="service-card">
-                <div class="sc-head">
-                    <h3>Predictive Analytics & Machine Learning</h3>
-                </div>
-                <div class="sc-body">
-                    <p>Advanced ML models for forecasting disease trends, risk stratification, and strategic planning across health and development sectors.</p>
-                    <div class="sc-tags">
-                        <span class="tag">Random Forest</span>
-                        <span class="tag">Neural Networks</span>
-                        <span class="tag">Time Series</span>
-                    </div>
-                </div>
-            </div>
-            <div class="service-card">
-                <div class="sc-head">
-                    <h3>Digital Health Solutions</h3>
-                </div>
-                <div class="sc-body">
-                    <p>Custom digital tools, mobile applications, and web-based platforms designed for health workers, data managers, and program leaders.</p>
-                    <div class="sc-tags">
-                        <span class="tag">Web Apps</span>
-                        <span class="tag">Mobile</span>
-                        <span class="tag">Dashboard</span>
-                    </div>
-                </div>
-            </div>
-            <div class="service-card">
-                <div class="sc-head">
-                    <h3>Geospatial Analysis & GIS</h3>
-                </div>
-                <div class="sc-body">
-                    <p>Spatial data processing, health facility mapping, catchment area modeling, and geographic targeting for intervention planning.</p>
-                    <div class="sc-tags">
-                        <span class="tag">ArcGIS</span>
-                        <span class="tag">QGIS</span>
-                        <span class="tag">Leaflet</span>
-                    </div>
-                </div>
-            </div>
-            <div class="service-card">
-                <div class="sc-head">
-                    <h3>Training & Capacity Building</h3>
-                </div>
-                <div class="sc-body">
-                    <p>Custom training programs in DHIS2, data analytics, R, Python, and health informatics for ministries, NGOs, and health partners.</p>
-                    <div class="sc-tags">
-                        <span class="tag">R</span>
-                        <span class="tag">Python</span>
-                        <span class="tag">DHIS2</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<!-- password -->
+<div class="modal" id="pwModal">
+  <form class="mbox" id="pwForm" autocomplete="off">
+    <div class="mhead"><b id="pwTitle">Enter password</b><button type="button" class="mclose" data-pwclose aria-label="Close"><svg class="u"><use href="#x"/></svg></button></div>
+    <p class="intro" id="pwNote" style="margin:0 0 10px"></p>
+    <label class="f"><span>Password</span><input type="password" id="pwInput" required></label>
+    <p class="err" id="pwErr" hidden></p>
+    <div class="acts"><button class="btn" type="submit" id="pwOk"><svg class="u"><use href="#lock"/></svg>Open</button><button class="btn sec" type="button" data-pwclose>Cancel</button></div>
+  </form>
 </div>
+<div class="toast" id="toast" role="status"></div>
 
-<!-- GALLERY SECTION (PROJECTS) -->
-<div class="page-section" id="section-gallery">
-    <div class="section-inner">
-        <div class="section-title-bar">
-            <div class="sbar-text">
-                <h2>Projects & Portfolio</h2>
-                <p>Data science innovations and field implementations</p>
-            </div>
-        </div>
-
-        <!-- Project Section Tabs -->
-        <div class="project-section-tabs">
-            <button class="project-tab active" onclick="switchProjectTab('datascience')">Data Science Projects</button>
-            <button class="project-tab" onclick="switchProjectTab('implemented')">Implemented Projects</button>
-        </div>
-
-        <!-- DATA SCIENCE PROJECTS -->
-        <div class="project-section-content active" id="datascience-section">
-            <p class="gallery-intro">Browse through our collection of successful health informatics and data science projects developed since 2023. Click on any project to view it live.</p>
-            
-            <div class="gallery-filter">
-                <button class="gfilter-btn active" onclick="filterGallery('all', this)">All Projects</button>
-                <button class="gfilter-btn" onclick="filterGallery('health', this)">Health Analytics</button>
-                <button class="gfilter-btn" onclick="filterGallery('ml', this)">Machine Learning</button>
-                
-            </div>
-
-            <div class="gallery-grid">
-                <!-- Project 1 -->
-                <div class="gallery-item" data-cat="health ml" onclick="openModal('https://mohamedsillahkanu.github.io/Hypertension-Dashboard/', 'Hypertension Management System')">
-                    <div class="sc-head">
-                        <h3>Hypertension Management System</h3>
-                    </div>
-                    <div class="sc-body">
-                        <p>Intelligent monitoring and clinical prediction platform for hypertension patients developed for Sierra Leone health facilities.</p>
-                        <div class="sc-tags"><span class="tag">Health Analytics</span><span class="tag">ML</span></div>
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div class="gallery-item" data-cat="health ml" onclick="openModal('https://mohamedsillahkanu.github.io/Heart-Disease/', 'Cardiovascular Disease Prediction')">
-                    <div class="sc-head"><h3>Cardiovascular Disease Prediction</h3></div>
-                    <div class="sc-body"><p>ML-powered risk assessment and early detection system for CVD, supporting NMCP's integrated disease surveillance.</p><div class="sc-tags"><span class="tag">Machine Learning</span><span class="tag">Health</span></div></div>
-                </div>
-                <!-- Project 3 -->
-                <div class="gallery-item" data-cat="health ml" onclick="openModal('https://mohamedsillahkanu.github.io/Diabetes-dashboard/', 'Diabetes Analytics Platform')">
-                    <div class="sc-head"><h3>Diabetes Analytics Platform</h3></div>
-                    <div class="sc-body"><p>Comprehensive diabetes management and real-time monitoring dashboard for chronic disease surveillance.</p><div class="sc-tags"><span class="tag">Health</span><span class="tag">Dashboard</span></div></div>
-                </div>
-                <!-- Project 4 -->
-                <div class="gallery-item" data-cat="ml" onclick="openModal('https://mohamedsillahkanu.github.io/colon-cancer/', 'Colon & Lung Cancer CNN')">
-                    <div class="sc-head"><h3>Colon & Lung Cancer CNN</h3></div>
-                    <div class="sc-body"><p>Computer vision model for automated medical image classification, supporting pathology services.</p><div class="sc-tags"><span class="tag">Deep Learning</span><span class="tag">CNN</span></div></div>
-                </div>
-                
-            </div>
-        </div>
-
-        <!-- IMPLEMENTED PROJECTS -->
-        <div class="project-section-content" id="implemented-section">
-            <p class="gallery-intro">Real-world field implementations and strategic partnerships with the National Malaria Control Programme (NMCP) and Ministry of Health and Sanitation.</p>
-            
-            <div class="implemented-projects-grid">
-                <!-- Project 1: School-Based Distribution of ITNs -->
-                <div class="implemented-project-card">
-                    <div class="project-header">
-                        <div class="project-year">2023</div>
-                        <h3>School-Based Distribution of Insecticide-Treated Nets (ITNs)</h3>
-                    </div>
-                    <div class="project-body">
-                        <div class="project-overview">
-                            <h4>Project Overview</h4>
-                            <p>Implemented the School-Based Distribution (SBD) of ITN campaign in Kono District during 2023. This initiative leveraged the school system as a distribution channel to provide insecticide-treated bed nets to school-age children and their households, a critical malaria prevention strategy aligned with WHO recommendations for continuous malaria control in endemic regions.</p>
-                        </div>
-                        <div class="project-icf-role">
-                            <h4>ICF-SL's Role</h4>
-                            <p>In collaboration with NMCP, ICF-SL developed and deployed the complete digital ecosystem for the SBD campaign:</p>
-                            <ul>
-                                <li>Designed and built the ICF Collect PWA (Progressive Web Application) for real-time data collection from schools</li>
-                                <li>Created the ITN Movement App for tracking ITN distribution, stock management, and beneficiary data</li>
-                                <li>Implemented QR-based school tracking system for verification and accountability</li>
-                                <li>Developed staff ID card systems for field team authentication and monitoring</li>
-                                <li>Provided data quality assurance and analytics support throughout the campaign</li>
-                            </ul>
-                        </div>
-                        <div class="project-gallery">
-                            <h4>Project Images</h4>
-                            <div class="project-images-grid">
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="sbd01.jpeg" alt="">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>ITN Distribution in Kono Schools</p>
-                                    </div>
-                                </div>
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="sbd2.jpg" alt="">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>ITN Distribution in Kono Schools</p>
-                                    </div>
-                                </div>
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="sbd3.jpg" alt="">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>ITN Distribution in Kono Schools</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2: Mass ITN Distribution -->
-                <div class="implemented-project-card">
-                    <div class="project-header">
-                        <div class="project-year">2024-2025</div>
-                        <h3>Mass Insecticide-Treated Nets Distribution Campaign</h3>
-                    </div>
-                    <div class="project-body">
-                        <div class="project-overview">
-                            <h4>Project Overview</h4>
-                            <p>Executed large-scale mass ITN distribution campaigns in Bo District (2024) and Bombali District (2025), as well as Port Loko, Koinadugu, Pujehun, and Bonthe districts. These mass campaigns represent a critical malaria prevention strategy targeting universal coverage of vulnerable populations with insecticide-treated bed nets.</p>
-                        </div>
-                        <div class="project-icf-role">
-                            <h4>ICF-SL's Role</h4>
-                            <p>ICF-SL provided comprehensive technical support to NMCP for campaign execution and monitoring:</p>
-                            <ul>
-                                <li>Deployed enhanced ITN Movement App with real-time distribution tracking</li>
-                                <li>Conducted data quality monitoring and validation during campaign operations</li>
-                                <li>Provided daily analytics dashboards for campaign performance tracking</li>
-                                <li>Implemented geographic information systems (GIS) for distribution hotspot analysis</li>
-                                <li>Developed compliance and accountability reporting systems for district teams</li>
-                            </ul>
-                        </div>
-                        <div class="project-gallery">
-                            <h4>Project Images</h4>
-                            <div class="project-images-grid">
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="mass-itn-bo-01.jpg" alt="Mass ITN Bo District">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>Mass Distribution Bo District 2024</p>
-                                    </div>
-                                </div>
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="sbd4.jpg" alt="">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>SBD Campaign 2025</p>
-                                    </div>
-                                </div>
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="sbd5.jpg" alt="">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>SBD Campaign 2025</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3: Therapeutic Efficacy Study -->
-                <div class="implemented-project-card">
-                    <div class="project-header">
-                        <div class="project-year">2026</div>
-                        <h3>Therapeutic Efficacy Study (TES) Implementation</h3>
-                    </div>
-                    <div class="project-body">
-                        <div class="project-overview">
-                            <h4>Project Overview</h4>
-                            <p>Supporting the 2026 Therapeutic Efficacy Study, a critical surveillance activity to monitor antimalarial drug effectiveness in Sierra Leone. This study evaluates the efficacy of artemisinin-based combination therapies (ACTs) and other antimalarials through standardized clinical protocols and laboratory testing.</p>
-                        </div>
-                        <div class="project-icf-role">
-                            <h4>ICF-SL's Role</h4>
-                            <p>ICF-SL developed digital tools and analytical support systems for the TES:</p>
-                            <ul>
-                                <li>Built customized TES case record form (CRF) collection tools integrated with offline capability</li>
-                                <li>Created automated data validation and quality control workflows</li>
-                                <li>Developed clinical outcome tracking dashboards for real-time monitoring</li>
-                                <li>Provided statistical analysis and reporting on drug efficacy results</li>
-                                <li>Ensured data security and compliance with research protocols</li>
-                            </ul>
-                        </div>
-                        <div class="project-gallery">
-                            <h4>Project Images</h4>
-                            <div class="project-images-grid">
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="tes-01.jpg" alt="TES Clinical Site">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>TES Clinical Site Setup</p>
-                                    </div>
-                                </div>
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="tes-02.jpg" alt="Data Collection">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>Patient Monitoring & Data Entry</p>
-                                    </div>
-                                </div>
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="tes-03.jpg" alt="Laboratory Testing">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>Laboratory Analysis & Testing</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4: National Malaria Data Repository -->
-                <div class="implemented-project-card">
-                    <div class="project-header">
-                        <div class="project-year">2026</div>
-                        <h3>National Malaria Data Repository (NMDR) Establishment</h3>
-                    </div>
-                    <div class="project-body">
-                        <div class="project-overview">
-                            <h4>Project Overview</h4>
-                            <p>Setting up the National Malaria Data Repository (NMDR) on DHIS2 platform, a centralized data warehouse for comprehensive malaria surveillance and analytics. The NMDR consolidates data from routine health information systems, disease surveillance, intervention tracking, and research studies to support evidence-based malaria control programming.</p>
-                        </div>
-                        <div class="project-icf-role">
-                            <h4>ICF-SL's Role</h4>
-                            <p>ICF-SL is the principal technical partner implementing the NMDR infrastructure:</p>
-                            <ul>
-                                <li>Architected the DHIS2-based data repository with scalable infrastructure</li>
-                                <li>Configured metadata, data elements, indicators, and dashboards for malaria analytics</li>
-                                <li>Built data integration pipelines from multiple source systems into the NMDR</li>
-                                <li>Developed advanced analytics dashboards for program monitoring and evaluation</li>
-                                <li>Established data governance frameworks and access controls</li>
-                            </ul>
-                        </div>
-                        <div class="project-gallery">
-                            <h4>Project Images</h4>
-                            <div class="project-images-grid">
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="nmdr-architecture-01.jpg" alt="NMDR Architecture">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>NMDR System Architecture</p>
-                                    </div>
-                                </div>
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="nmdr-dashboard-01.jpg" alt="Analytics Dashboard">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>Malaria Analytics Dashboard</p>
-                                    </div>
-                                </div>
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="nmdr-training-01.jpg" alt="NMDR Training">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>NMDR System Training</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 5: MOCEM Application in DHIS2 -->
-                <div class="implemented-project-card">
-                    <div class="project-header">
-                        <div class="project-year">2026</div>
-                        <h3>MOCEM Application Development in DHIS2</h3>
-                    </div>
-                    <div class="project-body">
-                        <div class="project-overview">
-                            <h4>Project Overview</h4>
-                            <p>Developing the MOCEM (Mobile Central Epidemiology Management) application within DHIS2 platform to provide real-time disease surveillance and epidemiological monitoring at all administrative levels. MOCEM enables field epidemiologists and program managers to monitor disease trends, investigate outbreaks, and respond promptly to emerging health threats.</p>
-                        </div>
-                        <div class="project-icf-role">
-                            <h4>ICF-SL's Role</h4>
-                            <p>ICF-SL serves as the lead developer for the MOCEM application:</p>
-                            <ul>
-                                <li>Designed and built custom DHIS2 widgets and applications for epidemiological monitoring</li>
-                                <li>Created mobile-first interfaces for field surveillance teams</li>
-                                <li>Implemented real-time data validation and alert mechanisms for outbreak detection</li>
-                                <li>Developed geospatial visualization tools for disease distribution mapping</li>
-                                <li>Built integration with case management and response tracking systems</li>
-                            </ul>
-                        </div>
-                        <div class="project-gallery">
-                            <h4>Project Images</h4>
-                            <div class="project-images-grid">
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="mocem-interface-01.jpg" alt="MOCEM Interface">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>MOCEM Mobile Interface</p>
-                                    </div>
-                                </div>
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="mocem-mapping-01.jpg" alt="Disease Mapping">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>Geospatial Disease Mapping</p>
-                                    </div>
-                                </div>
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="mocem-alerts-01.jpg" alt="Alert System">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>Real-time Alert Dashboard</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 6: Sub-National Tailoring (SNT) Analytics Support 2025 -->
-                <div class="implemented-project-card">
-                    <div class="project-header">
-                        <div class="project-year">2025</div>
-                        <h3>Sub-National Tailoring (SNT) Analytics Support</h3>
-                    </div>
-                    <div class="project-body">
-                        <div class="project-overview">
-                            <h4>Project Overview</h4>
-                            <p>Providing comprehensive data analytics support to NMCP for Sub-National Tailoring (SNT) of malaria interventions in 2025. SNT is a strategic approach to customize malaria prevention and control interventions based on local epidemiology, ecology, and operational capacity to maximize program impact and efficiency.</p>
-                        </div>
-                        <div class="project-icf-role">
-                            <h4>ICF-SL's Role</h4>
-                            <p>ICF-SL provides analytical and technical support for SNT implementation:</p>
-                            <ul>
-                                <li>Conducted epidemiological stratification and risk mapping for all districts</li>
-                                <li>Analyzed intervention effectiveness and coverage data by subnational unit</li>
-                                <li>Provided decision-support analytics for intervention selection and targeting</li>
-                                <li>Developed costing models for intervention packages at district level</li>
-                                <li>Created monitoring dashboards for SNT implementation tracking and evaluation</li>
-                            </ul>
-                        </div>
-                        <div class="project-gallery">
-                            <h4>Project Images</h4>
-                            <div class="project-images-grid">
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="snt-mapping-01.jpg" alt="Risk Stratification">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>Epidemiological Risk Mapping</p>
-                                    </div>
-                                </div>
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="snt-analysis-01.jpg" alt="SNT Analysis">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>SNT Data Analysis Workshop</p>
-                                    </div>
-                                </div>
-                                <div class="project-image-item">
-                                    <div class="project-image-container">
-                                        <img src="snt-decision-01.jpg" alt="Decision Support">
-                                    </div>
-                                    <div class="project-image-caption">
-                                        <p>Intervention Decision Framework</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-    </div>
-</div>
-
-<!-- IMAGES SECTION -->
-<div class="page-section" id="section-images">
-    <div class="section-inner">
-        <div class="section-title-bar">
-            <div class="sbar-text">
-                <h2>Images Gallery</h2>
-                <p>Visual showcase of our projects, team, and impact since 2023</p>
-            </div>
-        </div>
-        
-        <div class="images-simple-grid">
-            <!-- CEO Image -->
-            <div class="image-card">
-                <div class="image-container">
-                    <img src="ceo.jpg" alt="">
-                </div>
-                <div class="image-info">
-                    <h4>RBM Meeting in Dakar, Senegal</h4>
-                    <p>December 2025</p>
-                </div>
-            </div>
-            
-            <!-- Project Images -->
-            <div class="image-card">
-                <div class="image-container">
-                    <img src="amp.jpeg" alt="">
-                </div>
-                <div class="image-info">
-                    <h4>AMP Workshop in Kampala, Uganda</h4>
-                    <p>January 2026</p>
-                </div>
-            </div>
-            <div class="image-card">
-                <div class="image-container">
-                    <img src="waho.jpeg" alt="">
-                </div>
-                <div class="image-info">
-                    <h4>WAHO Workshop in Conakry, Guinea</h4>
-                    <p>March 2026</p>
-                </div>
-            </div>
-            <div class="image-card">
-                <div class="image-container">
-                    <img src="rbm.jpeg" alt="">
-                </div>
-                <div class="image-info">
-                    <h4>RBM Meeting in Nairobi, Kenya</h4>
-                    <p>April 2026</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<!-- TOOLS SECTION -->
-<div class="page-section" id="section-tools">
-    <div class="section-inner">
-        <div class="section-title-bar">
-            <div class="sbar-text">
-                <h2>Software Tools We Have Built</h2>
-                <p>Open-source and custom digital health tools for malaria and health programs</p>
-            </div>
-        </div>
-        <div class="tools-grid">
-            <div class="tool-card" onclick="openModal('https://mohamedsillahkanu.github.io/dataset-download/', 'DHIS2 Data Extractor')">
-                <div class="tc-head">
-                    <h3>DHIS2 Data Extractor</h3>
-                </div>
-                <div class="tc-body">
-                    <p>Extract routine health data from DHIS2 systems with customizable filters and output formats for NMCP analysis.</p>
-                    <div class="tc-status"><div class="status-dot"></div> Live</div>
-                </div>
-            </div>
-            <div class="tool-card" onclick="openModal('https://mohamedsillahkanu.github.io/combine-files/', 'File Combiner Tool')">
-                <div class="tc-head">
-                    <h3>File Combiner</h3>
-                </div>
-                <div class="tc-body">
-                    <p>Merge and combine multiple data files into a single consolidated dataset for health program analysis.</p>
-                    <div class="tc-status"><div class="status-dot"></div> Live</div>
-                </div>
-            </div>
-            <div class="tool-card" onclick="openModal('https://mohamedsillahkanu.github.io/outlier/', 'Outlier Detection Tool')">
-                <div class="tc-head">
-                    <h3>Outlier Detection</h3>
-                </div>
-                <div class="tc-body">
-                    <p>Statistical outlier identification and handling for DHIS2 routine data quality assurance.</p>
-                    <div class="tc-status"><div class="status-dot"></div> Live</div>
-                </div>
-            </div>
-            <div class="tool-card" onclick="openModal('https://mohamedsillahkanu.github.io/fuzzy-mfl-dhis2/', 'Fuzzy Name Matcher')">
-                <div class="tc-head">
-                    <h3>Fuzzy Name Matcher</h3>
-                </div>
-                <div class="tc-body">
-                    <p>Fuzzy logic matching tool for reconciling health facility names across MFL, DHIS2 and shapefiles.</p>
-                    <div class="tc-status"><div class="status-dot"></div> Live</div>
-                </div>
-            </div>
-            <div class="tool-card" onclick="openModal('https://mohamedsillahkanu.github.io/hf-coordinate-cleaning/', 'Coordinate Cleaner')">
-                <div class="tc-head">
-                    <h3>HF Coordinate Cleaner</h3>
-                </div>
-                <div class="tc-body">
-                    <p>Clean and validate geographic coordinates for health facilities across Sierra Leone.</p>
-                    <div class="tc-status"><div class="status-dot"></div> Live</div>
-                </div>
-            </div>
-            <div class="tool-card" onclick="openModal('https://mohamedsillahkanu.github.io/wide-to-long-format/', 'Format Converter')">
-                <div class="tc-head">
-                    <h3>Wide-to-Long Converter</h3>
-                </div>
-                <div class="tc-body">
-                    <p>Reshape datasets between wide and long tabular formats for analysis compatibility.</p>
-                    <div class="tc-status"><div class="status-dot"></div> Live</div>
-                </div>
-            </div>
-            <div class="tool-card" onclick="openModal('https://mohamedsillahkanu.github.io/reporting-rate/', 'Reporting Rate Tool')">
-                <div class="tc-head">
-                    <h3>Reporting Rate Analyser</h3>
-                </div>
-                <div class="tc-body">
-                    <p>Calculate and visualize health facility reporting rates by administrative level and period.</p>
-                    <div class="tc-status"><div class="status-dot"></div> Live</div>
-                </div>
-            </div>
-            <div class="tool-card" onclick="openModal('https://mohamedsillahkanu.github.io/geojson-to-shapefile/', 'GeoJSON Converter')">
-                <div class="tc-head">
-                    <h3>GeoJSON / Shapefile Converter</h3>
-                </div>
-                <div class="tc-body">
-                    <p>Convert between GeoJSON and Shapefile formats for GIS workflow compatibility.</p>
-                    <div class="tc-status"><div class="status-dot"></div> Live</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- CONTACT SECTION -->
-<div class="page-section" id="section-contact">
-    <div class="section-inner">
-        <div class="section-title-bar">
-            <div class="sbar-text">
-                <h2>Get in Touch</h2>
-                <p>Let's discuss how ICF-SL can support your health informatics and analytics needs</p>
-            </div>
-        </div>
-        <div class="contact-layout">
-            <div class="contact-info-block">
-                <h3>Contact Information</h3>
-                <p>Our team is ready to help you transform your health data challenges into strategic opportunities. Reach out to start the conversation.</p>
-                
-                <div class="contact-detail">
-                    <div class="cd-text">
-                        <h5>Head Office</h5>
-                        <p>Freetown, Sierra Leone, West Africa</p>
-                    </div>
-                </div>
-                <div class="contact-detail">
-                    <div class="cd-text">
-                        <h5>Phone</h5>
-                        <p>+232 76 114224</p>
-                    </div>
-                </div>
-                <div class="contact-detail">
-                    <div class="cd-text">
-                        <h5>Email</h5>
-                        <p>mohamed.kanu@informaticsconsultancyfirm.com</p>
-                    </div>
-                </div>
-                <div class="contact-detail">
-                    <div class="cd-text">
-                        <h5>LinkedIn</h5>
-                        <p>xxx</p>
-                    </div>
-                </div>
-                <div class="contact-detail">
-                    <div class="cd-text">
-                        <h5>GitHub</h5>
-                        <p>xxx</p>
-                    </div>
-                </div>
-                <div class="contact-detail">
-                    <div class="cd-text">
-                        <h5>Established</h5>
-                        <p>2023</p>
-                    </div>
-                </div>
-            </div>
-            <div class="form-wrapper">
-                <div class="form-head">
-                    <h4>Send Us a Message</h4>
-                </div>
-                <div class="form-body">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Full Name</label>
-                            <input type="text" placeholder="Your full name">
-                        </div>
-                        <div class="form-group">
-                            <label>Email Address</label>
-                            <input type="email" placeholder="your@email.com">
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Organisation</label>
-                            <input type="text" placeholder="Your organisation">
-                        </div>
-                        <div class="form-group">
-                            <label>Service Interest</label>
-                            <select>
-                                <option value="">Select a service...</option>
-                                <option>Health Information Systems / DHIS2</option>
-                                <option>Malaria Surveillance & Epidemiology</option>
-                                <option>Predictive Analytics & Machine Learning</option>
-                                <option>Digital Health Solutions</option>
-                                <option>Geospatial Analysis & GIS</option>
-                                <option>Training & Capacity Building</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Message</label>
-                        <textarea placeholder="Describe your project or inquiry..."></textarea>
-                    </div>
-                    <button class="btn btn-blue" onclick="submitForm(this)" style="width:100%;justify-content:center;">
-                        Send Message
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
-    <div class="footer-content">
-        <div class="footer-left">
-            <p>Freetown, Sierra Leone | Established 2023</p>
-        </div>
-        <div class="footer-center">
-            <a href="https://www.linkedin.com/in/mohamed-sillah-kanu" target="_blank">LinkedIn</a>
-            <span class="footer-divider">|</span>
-            <a href="tel:+23299725620">+232 99 725620</a>
-            <span class="footer-divider">|</span>
-            <a href="mailto:info@informaticsconsultancyfirm.com">info@informaticsconsultancyfirm.com</a>
-        </div>
-        <div class="footer-right">
-            <p>&copy; 2025 All Rights Reserved</p>
-        </div>
-    </div>
-</footer>
-
-<!-- MODAL VIEWER -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOutside(event)">
-    <div class="modal-box">
-        <div class="modal-head">
-            <div class="modal-head-title" id="modalTitle">Project Viewer</div>
-            <div class="modal-head-actions">
-                <a class="modal-action-btn btn-open-tab" id="modalExternalLink" href="#" target="_blank">
-                    Open in New Tab
-                </a>
-                <button class="modal-action-btn btn-close-modal" onclick="closeModal()">
-                    Close
-                </button>
-            </div>
-        </div>
-        <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
-            <div class="modal-loading" id="modalLoading">
-                <div class="spin"></div>
-                <p style="font-family:'Oswald',sans-serif;color:var(--muted);letter-spacing:1px;font-size:0.9rem;">LOADING PROJECT</p>
-            </div>
-            <iframe id="modalFrame" class="modal-iframe" src="" style="display:none;"
-                onload="document.getElementById('modalLoading').style.display='none';this.style.display='block';"
-                onerror="document.getElementById('modalLoading').style.display='none';">
-            </iframe>
-        </div>
-    </div>
-</div>
-
-<!-- SCRIPT -->
 <script>
-    // NAVIGATION
-    function navigate(section) {
-        document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-        const target = document.getElementById('section-' + section);
-        if (target) target.classList.add('active');
-        document.querySelectorAll('.nav-tab[data-section]').forEach(t => {
-            t.classList.toggle('active', t.dataset.section === section);
-        });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        document.getElementById('navInner').classList.remove('mobile-open');
-    }
+/* ===== SETTINGS: put your links and passwords here ===== */
+// Web app URL of ContactInbox.gs (Deploy > Web app). Leave empty until it is deployed.
+const API_URL = '';
+// Office links. Paste each URL and set each password.
+const OFFICE_LINKS = [
+  { title: 'Policies',         icon: 'shield', text: 'ICF-SL policies and forms.',                  url: '', password: '' },
+  { title: 'Staff Database',   icon: 'users',  text: 'Staff roles, contacts and task tracker.',     url: '', password: '' },
+  { title: 'CVs',              icon: 'idcard', text: 'Curricula vitae of ICF-SL staff.',            url: '', password: '' },
+  { title: 'Office Documents', icon: 'file',   text: 'Contracts, letters, reports and templates.',  url: '', password: '' }
+];
 
-    function toggleMobileNav() {
-        document.getElementById('navInner').classList.toggle('mobile-open');
-    }
+const $ = id => document.getElementById(id);
+const ic = n => `<svg class="u"><use href="#${n}"/></svg>`;
+const pad = n => String(n).padStart(2, '0');
+const store = { get(k, d){ try { return localStorage.getItem(k) ?? d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} } };
 
-    // PROJECT TABS
-    function switchProjectTab(tabName) {
-        document.querySelectorAll('.project-section-content').forEach(s => s.classList.remove('active'));
-        document.getElementById(tabName + '-section').classList.add('active');
-        document.querySelectorAll('.project-tab').forEach(t => {
-            t.classList.toggle('active', t.getAttribute('onclick').includes(tabName));
-        });
-    }
+const PAGES = [
+  ['home','Home','home'],['about','About ICF','info'],['services','Services','grid'],['projects','Projects','folder'],
+  ['images','Images','image'],['tools','Software Tools','tool'],['contact','Contact','mail'],['office','Office','lock']
+];
 
-    // MODAL
-    function openModal(url, title) {
-        const overlay = document.getElementById('modalOverlay');
-        const frame = document.getElementById('modalFrame');
-        const loading = document.getElementById('modalLoading');
-        const titleEl = document.getElementById('modalTitle');
-        const extLink = document.getElementById('modalExternalLink');
+const HOME = [
+  ['brain','Predictive Analytics','Advanced ML models for forecasting, risk assessment and strategic planning.'],
+  ['map','Geospatial Analysis','Mapping, spatial modeling and GIS based decision support systems.'],
+  ['pulse','Health Analytics','Epidemiological modeling, disease surveillance and public health data.'],
+  ['cap','Research, Training and Capacity Building','R, Python and data science workshops for organizations.']
+];
+const CHECKS = ['Advanced machine learning and statistical modeling','DHIS2 implementation and health information systems strengthening','Malaria surveillance and epidemiological analytics','Custom software and digital health solutions','Geospatial analysis and GIS dashboards','Capacity building and training programs (R and Python)'];
 
-        titleEl.textContent = title || 'Project Viewer';
-        extLink.href = url;
-        frame.src = '';
-        frame.style.display = 'none';
-        loading.style.display = 'flex';
-        overlay.classList.add('open');
-        document.body.style.overflow = 'hidden';
+const SERVICES = [
+  ['db','Health Information Systems and DHIS2','Expert DHIS2 implementation, customization, and support for health programs, including NMCP and other disease control initiatives.',['DHIS2','HMIS','Integration']],
+  ['pulse','Malaria Surveillance and Epidemiology','Specialized analytics for malaria control programs, including test positivity rates, incidence mapping, and intervention targeting.',['Malaria','Epi Analysis','NMCP']],
+  ['brain','Predictive Analytics and Machine Learning','Advanced ML models for forecasting disease trends, risk stratification, and strategic planning across health and development sectors.',['Random Forest','Neural Networks','Time Series']],
+  ['device','Digital Health Solutions','Custom digital tools, mobile applications, and web based platforms designed for health workers, data managers, and program leaders.',['Web Apps','Mobile','Dashboard']],
+  ['map','Geospatial Analysis and GIS','Spatial data processing, health facility mapping, catchment area modeling, and geographic targeting for intervention planning.',['ArcGIS','QGIS','Leaflet']],
+  ['cap','Training and Capacity Building','Custom training programs in DHIS2, data analytics, R, Python, and health informatics for ministries, NGOs, and health partners.',['R','Python','DHIS2']]
+];
 
-        setTimeout(() => { frame.src = url; }, 100);
-    }
+const PROJ = [
+  { i:'net', y:'2023', t:'School Based Distribution of Insecticide Treated Nets (ITNs)', where:'Kono District', partner:'NMCP',
+    o:'Implemented the School Based Distribution (SBD) of ITN campaign in Kono District during 2023. This initiative leveraged the school system as a distribution channel to provide insecticide treated bed nets to school age children and their households, a critical malaria prevention strategy aligned with WHO recommendations for continuous malaria control in endemic regions.',
+    r:'In collaboration with NMCP, ICF-SL developed and deployed the complete digital ecosystem for the SBD campaign:',
+    l:['Designed and built the ICF Collect PWA (Progressive Web Application) for real time data collection from schools','Created the ITN Movement App for tracking ITN distribution, stock management, and beneficiary data','Implemented QR based school tracking system for verification and accountability','Developed staff ID card systems for field team authentication and monitoring','Provided data quality assurance and analytics support throughout the campaign'],
+    s:[['sbd01.jpeg','ITN Distribution in Kono Schools'],['sbd2.jpg','ITN Distribution in Kono Schools'],['sbd3.jpg','ITN Distribution in Kono Schools']] },
+  { i:'net', y:'2024 to 2025', t:'Mass Insecticide Treated Nets Distribution Campaign', where:'Bo, Bombali, Port Loko, Koinadugu, Pujehun and Bonthe', partner:'NMCP',
+    o:'Executed large scale mass ITN distribution campaigns in Bo District (2024) and Bombali District (2025), as well as Port Loko, Koinadugu, Pujehun, and Bonthe districts. These mass campaigns represent a critical malaria prevention strategy targeting universal coverage of vulnerable populations with insecticide treated bed nets.',
+    r:'ICF-SL provided comprehensive technical support to NMCP for campaign execution and monitoring:',
+    l:['Deployed enhanced ITN Movement App with real time distribution tracking','Conducted data quality monitoring and validation during campaign operations','Provided daily analytics dashboards for campaign performance tracking','Implemented geographic information systems (GIS) for distribution hotspot analysis','Developed compliance and accountability reporting systems for district teams'],
+    s:[['mass-itn-bo-01.jpg','Mass Distribution Bo District 2024'],['sbd4.jpg','SBD Campaign 2025'],['sbd5.jpg','SBD Campaign 2025']] },
+  { i:'flask', y:'2026', t:'Therapeutic Efficacy Study (TES) Implementation', where:'Sierra Leone', partner:'NMCP',
+    o:'Supporting the 2026 Therapeutic Efficacy Study, a critical surveillance activity to monitor antimalarial drug effectiveness in Sierra Leone. This study evaluates the efficacy of artemisinin based combination therapies (ACTs) and other antimalarials through standardized clinical protocols and laboratory testing.',
+    r:'ICF-SL developed digital tools and analytical support systems for the TES:',
+    l:['Built customized TES case record form (CRF) collection tools integrated with offline capability','Created automated data validation and quality control workflows','Developed clinical outcome tracking dashboards for real time monitoring','Provided statistical analysis and reporting on drug efficacy results','Ensured data security and compliance with research protocols'],
+    s:[['tes-01.jpg','TES Clinical Site Setup'],['tes-02.jpg','Patient Monitoring and Data Entry'],['tes-03.jpg','Laboratory Analysis and Testing']] },
+  { i:'db', y:'2026', t:'National Malaria Data Repository (NMDR) Establishment', where:'National', partner:'NMCP',
+    o:'Setting up the National Malaria Data Repository (NMDR) on DHIS2 platform, a centralized data warehouse for comprehensive malaria surveillance and analytics. The NMDR consolidates data from routine health information systems, disease surveillance, intervention tracking, and research studies to support evidence based malaria control programming.',
+    r:'ICF-SL is the principal technical partner implementing the NMDR infrastructure:',
+    l:['Architected the DHIS2 based data repository with scalable infrastructure','Configured metadata, data elements, indicators, and dashboards for malaria analytics','Built data integration pipelines from multiple source systems into the NMDR','Developed advanced analytics dashboards for program monitoring and evaluation','Established data governance frameworks and access controls'],
+    s:[['nmdr-architecture-01.jpg','NMDR System Architecture'],['nmdr-dashboard-01.jpg','Malaria Analytics Dashboard'],['nmdr-training-01.jpg','NMDR System Training']] },
+  { i:'device', y:'2026', t:'MOCEM Application Development in DHIS2', where:'National', partner:'NMCP',
+    o:'Developing the MOCEM (Mobile Central Epidemiology Management) application within DHIS2 platform to provide real time disease surveillance and epidemiological monitoring at all administrative levels. MOCEM enables field epidemiologists and program managers to monitor disease trends, investigate outbreaks, and respond promptly to emerging health threats.',
+    r:'ICF-SL serves as the lead developer for the MOCEM application:',
+    l:['Designed and built custom DHIS2 widgets and applications for epidemiological monitoring','Created mobile first interfaces for field surveillance teams','Implemented real time data validation and alert mechanisms for outbreak detection','Developed geospatial visualization tools for disease distribution mapping','Built integration with case management and response tracking systems'],
+    s:[['mocem-interface-01.jpg','MOCEM Mobile Interface'],['mocem-mapping-01.jpg','Geospatial Disease Mapping'],['mocem-alerts-01.jpg','Real time Alert Dashboard']] },
+  { i:'chart', y:'2025', t:'Sub National Tailoring (SNT) Analytics Support', where:'All districts', partner:'NMCP',
+    o:'Providing comprehensive data analytics support to NMCP for Sub National Tailoring (SNT) of malaria interventions in 2025. SNT is a strategic approach to customize malaria prevention and control interventions based on local epidemiology, ecology, and operational capacity to maximize program impact and efficiency.',
+    r:'ICF-SL provides analytical and technical support for SNT implementation:',
+    l:['Conducted epidemiological stratification and risk mapping for all districts','Analyzed intervention effectiveness and coverage data by subnational unit','Provided decision support analytics for intervention selection and targeting','Developed costing models for intervention packages at district level','Created monitoring dashboards for SNT implementation tracking and evaluation'],
+    s:[['snt-mapping-01.jpg','Epidemiological Risk Mapping'],['snt-analysis-01.jpg','SNT Data Analysis Workshop'],['snt-decision-01.jpg','Intervention Decision Framework']] }
+];
 
-    function closeModal() {
-        const overlay = document.getElementById('modalOverlay');
-        const frame = document.getElementById('modalFrame');
-        overlay.classList.remove('open');
-        document.body.style.overflow = '';
-        setTimeout(() => { frame.src = ''; frame.style.display = 'none'; }, 300);
-    }
+const DS = [
+  ['health ml','heart','Hypertension Management System','Intelligent monitoring and clinical prediction platform for hypertension patients developed for Sierra Leone health facilities.',['Health Analytics','ML'],'https://mohamedsillahkanu.github.io/Hypertension-Dashboard/'],
+  ['health ml','pulse','Cardiovascular Disease Prediction','ML powered risk assessment and early detection system for CVD, supporting integrated disease surveillance.',['Machine Learning','Health'],'https://mohamedsillahkanu.github.io/Heart-Disease/'],
+  ['health ml','chart','Diabetes Analytics Platform','Comprehensive diabetes management and real time monitoring dashboard for chronic disease surveillance.',['Health','Dashboard'],'https://mohamedsillahkanu.github.io/Diabetes-dashboard/'],
+  ['ml','brain','Colon and Lung Cancer CNN','Computer vision model for automated medical image classification, supporting pathology services.',['Deep Learning','CNN'],'https://mohamedsillahkanu.github.io/colon-cancer/']
+];
 
-    function closeModalOnOutside(e) {
-        if (e.target === document.getElementById('modalOverlay')) closeModal();
-    }
+const PHOTOS = [['ceo.jpg','RBM Meeting in Dakar, Senegal','December 2025'],['amp.jpeg','AMP Workshop in Kampala, Uganda','January 2026'],['waho.jpeg','WAHO Workshop in Conakry, Guinea','March 2026'],['rbm.jpeg','RBM Meeting in Nairobi, Kenya','April 2026']];
 
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+const TOOLS = [
+  ['download','DHIS2 Data Extractor','Extract routine health data from DHIS2 systems with customizable filters and output formats for NMCP analysis.','https://mohamedsillahkanu.github.io/dataset-download/'],
+  ['merge','File Combiner','Merge and combine multiple data files into a single consolidated dataset for health program analysis.','https://mohamedsillahkanu.github.io/combine-files/'],
+  ['outlier','Outlier Detection','Statistical outlier identification and handling for DHIS2 routine data quality assurance.','https://mohamedsillahkanu.github.io/outlier/'],
+  ['match','Fuzzy Name Matcher','Fuzzy logic matching tool for reconciling health facility names across MFL, DHIS2 and shapefiles.','https://mohamedsillahkanu.github.io/fuzzy-mfl-dhis2/'],
+  ['target','HF Coordinate Cleaner','Clean and validate geographic coordinates for health facilities across Sierra Leone.','https://mohamedsillahkanu.github.io/hf-coordinate-cleaning/'],
+  ['swap','Wide to Long Converter','Reshape datasets between wide and long tabular formats for analysis compatibility.','https://mohamedsillahkanu.github.io/wide-to-long-format/'],
+  ['gauge','Reporting Rate Analyser','Calculate and visualize health facility reporting rates by administrative level and period.','https://mohamedsillahkanu.github.io/reporting-rate/'],
+  ['layers','GeoJSON / Shapefile Converter','Convert between GeoJSON and Shapefile formats for GIS workflow compatibility.','https://mohamedsillahkanu.github.io/geojson-to-shapefile/']
+];
 
-    // GALLERY FILTER
-    function filterGallery(cat, btn) {
-        document.querySelectorAll('.gfilter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.querySelectorAll('.gallery-item').forEach(item => {
-            const itemCat = item.dataset.cat || '';
-            item.style.display = (cat === 'all' || itemCat.includes(cat)) ? 'block' : 'none';
-        });
-    }
+const pic = (src, alt) => `<img src="${src}" alt="${alt}" loading="lazy" onerror="this.outerHTML='<svg class=&quot;u&quot;><use href=&quot;#image&quot;/></svg>'">`;
+const pills = (list, cls = '') => `<div class="people">${list.map(t => `<span class="pill ${cls}">${t}</span>`).join('')}</div>`;
 
-    // FORM
-    function submitForm(btn) {
-        btn.innerHTML = 'Message Sent!';
-        btn.style.opacity = '0.7';
-        setTimeout(() => {
-            btn.innerHTML = 'Send Message';
-            btn.style.opacity = '';
-        }, 3000);
-    }
+/* numbered card, same build as the role cards */
+function role(n, label, title, text, extra, actions, thumb){
+  return `<div class="role"><div class="rno"><small>${label}</small><b>${pad(n)}</b></div>
+    <div class="rbody">${thumb ? `<div class="thumb">${thumb}</div>` : ''}<h3>${title}</h3><p>${text}</p>${extra || ''}<div class="acts">${actions}</div></div></div>`;
+}
 
-    // mobile nav
-    document.getElementById('mobileToggle')?.addEventListener('click', function(e){
-        e.stopPropagation();
-        document.getElementById('navInner').classList.toggle('mobile-open');
+/* ===== render ===== */
+$('tabs').innerHTML = PAGES.map(([id, l, i]) => `<button class="tab" data-tab="${id}">${ic(i)}${l}${id === 'office' ? '<i class="badge" data-badge hidden></i>' : ''}</button>`).join('');
+$('mPages').innerHTML = PAGES.map(([id, l, i]) => `<button class="mi" data-go="${id}"><span class="n">${ic(i)}</span><span style="flex:1">${l}</span>${id === 'office' ? '<i class="badge" data-badge hidden></i>' : ''}</button>`).join('');
+$('mTools').innerHTML = TOOLS.map(([i, t], k) => `<button class="mi" data-tool="${k}"><span class="n">${pad(k + 1)}</span><span>${t}</span></button>`).join('');
+$('checks').innerHTML = CHECKS.map(c => `<li><span class="n">${ic('check')}</span><span>${c}</span></li>`).join('');
+$('homeGrid').innerHTML = HOME.map(([i, t, d], k) => role(k + 1, 'AREA', t, d, '', `<button class="btn sec" data-go="services">${ic(i)}See services</button>`)).join('');
+$('svcGrid').innerHTML = SERVICES.map(([i, t, d, tg], k) => role(k + 1, 'SERVICE', t, d, pills(tg), `<button class="btn" data-svc="${k}">${ic(i)}View service</button>`)).join('');
+$('projGrid').innerHTML = PROJ.map((p, k) => role(k + 1, 'PROJECT', p.t, p.where, pills([p.y, p.partner], 'year'), `<button class="btn" data-proj="${k}">${ic(p.i)}View project</button>`)).join('');
+$('dsGrid').innerHTML = DS.map(([c, i, t, d, tg], k) => `<div data-cat="${c}">${role(k + 1, 'DATA', t, d, pills(tg), `<button class="btn" data-ds="${k}">${ic('ext')}Open live</button>`)}</div>`).join('');
+$('photoGrid').innerHTML = PHOTOS.map(([s, t, d], k) => role(k + 1, 'IMAGE', t, d, '', `<button class="btn sec" data-photo="${k}">${ic('image')}View image</button>`, pic(s, t))).join('');
+$('toolGrid').innerHTML = TOOLS.map(([i, t, d], k) => role(k + 1, 'TOOL', t, d, pills(['Live'], 'live'), `<button class="btn" data-tool="${k}">${ic(i)}Open tool</button>`)).join('');
+
+$('officeGrid').innerHTML = OFFICE_LINKS.map((o, k) => role(k + 1, 'OFFICE', o.title, o.text, pills(['<svg class="u" style="width:13px;height:13px"><use href="#lock"/></svg>Password'], 'lock'), `<button class="btn" data-office="${k}">${ic(o.icon)}Open</button>`)).join('');
+
+/* ===== tabs ===== */
+function showTab(t){
+  if (!PAGES.find(p => p[0] === t)) t = 'home';
+  document.querySelectorAll('.tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); if (b.dataset.tab === t) b.scrollIntoView({ block:'nearest', inline:'center' }); });
+  PAGES.forEach(([id]) => $('p-' + id).hidden = id !== t);
+  $('ctxSub').textContent = t === 'home' ? 'Sierra Leone, established 2023' : PAGES.find(p => p[0] === t)[1];
+  scrollTo(0, 0);
+}
+function go(t){ if (location.hash.slice(1) !== t) location.hash = t; else showTab(t); }
+addEventListener('hashchange', () => { closeSheet(); showTab(location.hash.slice(1)); });
+showTab(location.hash.slice(1) || 'home');
+
+/* ===== full page view ===== */
+function openPaper(back, title, html){
+  $('sBackTxt').textContent = back; $('sTitle').textContent = title; $('sPaper').innerHTML = html;
+  $('sScroll').style.display = 'block'; $('sFrame').style.display = 'none'; $('sLoad').style.display = 'none'; $('sExt').style.display = 'none';
+  $('sheet').classList.add('on'); $('sScroll').scrollTop = 0; document.body.style.overflow = 'hidden';
+}
+function openLive(back, title, url){
+  $('sBackTxt').textContent = back; $('sTitle').textContent = title;
+  $('sScroll').style.display = 'none'; $('sFrame').style.display = 'none'; $('sLoad').style.display = 'flex';
+  $('sExt').href = url; $('sExt').style.display = 'flex';
+  $('sFrame').onload = () => { if ($('sFrame').getAttribute('src') === url){ $('sLoad').style.display = 'none'; $('sFrame').style.display = 'block'; } };
+  $('sheet').classList.add('on'); document.body.style.overflow = 'hidden';
+  setTimeout(() => $('sFrame').setAttribute('src', url), 60);
+}
+function closeSheet(){
+  if (!$('sheet').classList.contains('on')) return;
+  $('sheet').classList.remove('on'); document.body.style.overflow = ''; $('sFrame').setAttribute('src', 'about:blank');
+}
+$('sBack').onclick = closeSheet;
+const head = (i, small, h, sub) => `<div class="phead"><div class="av">${ic(i)}</div><div><small>${small}</small><h2>${h}</h2><span>${sub}</span></div></div>`;
+
+function openSvc(k){
+  const [i, t, d, tg] = SERVICES[k];
+  openPaper('Services', t, head(i, 'Service ' + pad(k + 1), t, 'Informatics Consultancy Firm, Sierra Leone') +
+    `<h3>What we offer</h3><p>${d}</p><h3>Key tools and methods</h3>${pills(tg)}
+     <h3>Contact</h3><div class="kv"><b>Email</b><span>info@informaticsconsultancyfirm.com</span><b>Phone</b><span>+232 76 114224</span></div>`);
+}
+function openProj(k){
+  const p = PROJ[k];
+  openPaper('Projects', p.t, head(p.i, 'Project ' + pad(k + 1) + ', ' + p.y, p.t, p.where) +
+    `<div class="kv"><b>Year</b><span>${p.y}</span><b>Location</b><span>${p.where}</span><b>Partner</b><span>${p.partner}</span></div>
+     <h3>Project Overview</h3><p>${p.o}</p>
+     <h3>ICF-SL's Role</h3><p>${p.r}</p><ul>${p.l.map(x => `<li>${x}</li>`).join('')}</ul>
+     <h3>Project Images</h3><div class="shots">${p.s.map(([s, c]) => `<div class="shot"><div class="thumb">${pic(s, c)}</div><p>${c}</p></div>`).join('')}</div>`);
+}
+function openPhoto(k){
+  const [s, t, d] = PHOTOS[k];
+  openPaper('Images', t, head('image', 'Image ' + pad(k + 1), t, d) + `<div class="bigpic">${pic(s, t)}</div>`);
+}
+
+/* ===== clicks ===== */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go],[data-tab],[data-svc],[data-proj],[data-ds],[data-tool],[data-photo],[data-office],[data-inbox],[data-msg],[data-inboxback]');
+  if (!b) return;
+  closeMenu();
+  const d = b.dataset;
+  if (d.go) go(d.go);
+  else if (d.tab) go(d.tab);
+  else if (d.svc) openSvc(+d.svc);
+  else if (d.proj) openProj(+d.proj);
+  else if (d.photo) openPhoto(+d.photo);
+  else if (d.ds){ const x = DS[+d.ds]; openLive('Projects', x[2], x[5]); }
+  else if (d.tool){ const x = TOOLS[+d.tool]; openLive('Tools', x[1], x[3]); }
+  else if (d.office) openOffice(+d.office);
+  else if (d.inbox || d.inboxback) openInbox();
+  else if (d.msg) openMsg(d.msg);
+});
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+  document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c));
+  document.querySelectorAll('#dsGrid [data-cat]').forEach(d => d.hidden = !(c.dataset.f === 'all' || d.dataset.cat.includes(c.dataset.f)));
+});
+$('msgForm').onsubmit = async e => {
+  e.preventDefault();
+  if (!API_URL){ toast('The message service is not connected yet. Please email info@informaticsconsultancyfirm.com'); return; }
+  const f = e.target, btn = $('sendBtn'), lbl = btn.querySelector('span');
+  const data = Object.fromEntries(new FormData(f).entries());
+  btn.disabled = true; lbl.textContent = 'Sending...';
+  try {
+    const j = await api(Object.assign({ action: 'send' }, data));
+    if (j.ok){ f.reset(); toast('Thank you. Your message has been sent to ICF-SL.'); }
+    else toast(j.error || 'Message not sent. Please try again.');
+  } catch (err){ toast('No connection. Please check your internet and try again.'); }
+  btn.disabled = false; lbl.textContent = 'Send Message';
+};
+function toast(m){ const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 3000); }
+
+/* ===== messages service ===== */
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+async function api(body){
+  const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify(body) });
+  return r.json();
+}
+function setBadge(n){
+  n = +n || 0;
+  document.querySelectorAll('[data-badge]').forEach(b => { b.textContent = n > 99 ? '99+' : n; b.hidden = !n; });
+  $('unreadTxt').textContent = n ? `${n} unread message${n > 1 ? 's' : ''}` : 'No unread messages.';
+}
+async function refreshCount(){
+  if (!API_URL) return;
+  try { const r = await fetch(API_URL + '?action=count'); const j = await r.json(); if (j.ok) setBadge(j.unread); } catch (e){}
+}
+refreshCount(); setInterval(refreshCount, 60000);
+
+/* ===== password dialog ===== */
+let pwCheck = null, pwDone = null;
+function askPassword(title, note, check){
+  return new Promise(res => {
+    $('pwTitle').textContent = title; $('pwNote').textContent = note; $('pwInput').value = ''; $('pwErr').hidden = true;
+    pwCheck = check; pwDone = res; $('pwModal').classList.add('on'); setTimeout(() => $('pwInput').focus(), 50);
+  });
+}
+function closePw(v){ $('pwModal').classList.remove('on'); if (pwDone){ const d = pwDone; pwDone = null; d(v); } }
+document.querySelectorAll('[data-pwclose]').forEach(b => b.onclick = () => closePw(null));
+$('pwModal').onclick = e => { if (e.target === $('pwModal')) closePw(null); };
+$('pwForm').onsubmit = async e => {
+  e.preventDefault();
+  const v = $('pwInput').value; $('pwOk').disabled = true;
+  let ok = false; try { ok = await pwCheck(v); } catch (err){ $('pwErr').textContent = 'No connection. Please try again.'; $('pwErr').hidden = false; $('pwOk').disabled = false; return; }
+  $('pwOk').disabled = false;
+  if (ok) closePw(v); else { $('pwErr').textContent = 'Wrong password. Please try again.'; $('pwErr').hidden = false; $('pwInput').select(); }
+};
+
+/* ===== office links ===== */
+async function openOffice(k){
+  const o = OFFICE_LINKS[k];
+  if (!o.url){ toast(o.title + ': the link has not been added yet.'); return; }
+  const pw = await askPassword(o.title, 'Enter the password to open ' + o.title + '.', v => v === o.password && o.password !== '');
+  if (pw !== null) openLive('Office', o.title, o.url);
+}
+
+/* ===== inbox ===== */
+let inboxKey = null, MSGS = [];
+const when = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString(undefined, { day:'numeric', month:'short' }) + ', ' + d.toLocaleTimeString(undefined, { hour:'2-digit', minute:'2-digit' }); };
+async function loadInbox(){
+  const j = await api({ action: 'list', password: inboxKey });
+  if (!j.ok){ inboxKey = null; throw new Error(j.error); }
+  MSGS = j.messages || []; setBadge(j.unread);
+}
+async function openInbox(){
+  if (!API_URL){ toast('The message service is not connected yet. Add the Apps Script URL to API_URL.'); return; }
+  if (!inboxKey){
+    const pw = await askPassword('Inbox', 'Enter the inbox password to read website messages.', async v => {
+      const j = await api({ action: 'list', password: v });
+      if (!j.ok) return false; MSGS = j.messages || []; setBadge(j.unread); return true;
     });
+    if (pw === null) return; inboxKey = pw;
+  } else {
+    try { await loadInbox(); } catch (e){ toast('Could not load messages.'); return; }
+  }
+  renderInbox();
+}
+function renderInbox(){
+  const n = MSGS.filter(m => m.Status === 'Unread').length;
+  openPaper('Office', 'Inbox', `<div class="phead"><div class="av">${ic('inbox')}</div><div><small>Website messages</small><h2>Inbox</h2><span>${n ? n + ' unread' : 'No unread messages'}, ${MSGS.length} in total</span></div></div>
+    <div class="inbar"><span class="grow"></span><button class="btn sec" data-inbox="1">${ic('refresh')}Refresh</button></div>
+    ${MSGS.length ? `<div class="msgs">${MSGS.map(m => `<button class="msg ${m.Status === 'Unread' ? 'unread' : ''}" data-msg="${esc(m.ID)}">
+      <i class="udot"></i><div class="mm"><div class="top"><span class="who">${esc(m.Name)}</span><span class="when">${when(m.Received)}</span></div>
+      <div class="subj">${esc(m.Service || 'General enquiry')} <span class="st ${esc(m.Status)}">${esc(m.Status)}</span></div>
+      <div class="snip">${esc(m.Message)}</div></div></button>`).join('')}</div>` : '<p class="intro">No messages yet.</p>'}`);
+}
+async function openMsg(id){
+  const m = MSGS.find(x => x.ID === id); if (!m) return;
+  if (m.Status === 'Unread'){
+    m.Status = 'Read';
+    setBadge(MSGS.filter(x => x.Status === 'Unread').length);
+    api({ action: 'read', id, password: inboxKey }).then(j => { if (j.ok) setBadge(j.unread); }).catch(() => {});
+  }
+  openPaper('Inbox', m.Name, `<div class="phead"><div class="av">${ic('mail')}</div><div><small>${esc(m.ID)}</small><h2>${esc(m.Name)}</h2><span>${when(m.Received)}</span></div></div>
+    <div class="inbar"><button class="btn sec" data-inboxback="1">${ic('back')}Back to inbox</button><span class="grow"></span><span class="st ${esc(m.Status)}">${esc(m.Status)}</span></div>
+    <div class="kv"><b>Email</b><span><a href="mailto:${esc(m.Email)}">${esc(m.Email)}</a></span><b>Organisation</b><span>${esc(m.Organisation || 'Not given')}</span><b>Service</b><span>${esc(m.Service || 'Not given')}</span></div>
+    <h3>Message</h3><div class="msgbody">${esc(m.Message)}</div>
+    ${m.Reply ? `<h3>Your reply, ${when(m['Replied At'])}</h3><div class="sentreply">${esc(m.Reply)}</div>` : ''}
+    <h3>${m.Reply ? 'Send another reply' : 'Reply'}</h3>
+    <label class="f"><span>Your reply is emailed to ${esc(m.Email)}</span><textarea id="replyTxt" maxlength="5000" placeholder="Type your reply"></textarea></label>
+    <div class="acts"><button class="btn" id="replyBtn">${ic('send')}<span>Send reply</span></button></div>`);
+  $('replyBtn').onclick = async () => {
+    const t = $('replyTxt').value.trim(); if (!t){ toast('Type a reply first.'); return; }
+    const b = $('replyBtn'), l = b.querySelector('span'); b.disabled = true; l.textContent = 'Sending...';
+    try {
+      const j = await api({ action: 'reply', id, text: t, password: inboxKey });
+      if (j.ok){ m.Status = 'Replied'; m.Reply = t; m['Replied At'] = new Date().toISOString(); setBadge(j.unread); toast('Reply sent to ' + m.Email); openMsg(id); }
+      else toast(j.error || 'Reply not sent.');
+    } catch (e){ toast('No connection. Reply not sent.'); }
+    b.disabled = false; l.textContent = 'Send reply';
+  };
+}
+
+/* ===== views and menu ===== */
+let view = store.get('icf_site_view', 'auto');
+function applyView(){
+  const w = innerWidth, v = view !== 'auto' ? view : (w >= 1100 ? 'desktop' : w >= 720 ? 'tablet' : 'phone');
+  document.body.classList.remove('v-phone','v-tablet','v-desktop'); document.body.classList.add('v-' + v);
+  document.querySelectorAll('.vw').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+}
+document.querySelectorAll('.vw').forEach(b => b.onclick = () => { view = b.dataset.view; store.set('icf_site_view', view); applyView(); });
+addEventListener('resize', applyView); applyView();
+function openMenu(){ $('menu').classList.add('on'); }
+function closeMenu(){ $('menu').classList.remove('on'); }
+$('menuBtn').onclick = openMenu; $('mClose').onclick = closeMenu;
+$('menu').onclick = e => { if (e.target === $('menu')) closeMenu(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ if ($('pwModal').classList.contains('on')) closePw(null); else { closeMenu(); closeSheet(); } } });
 </script>
 </body>
 </html>
