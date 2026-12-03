@@ -229,6 +229,7 @@ body.v-tablet .fg2,body.v-desktop .fg2{grid-template-columns:1fr 1fr}
   <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
   <symbol id="inbox" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></symbol>
   <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></symbol>
+  <symbol id="apps" viewBox="0 0 24 24"><circle cx="5" cy="5" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="19" cy="5" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/><circle cx="5" cy="19" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="19" cy="19" r="1.8"/></symbol>
   <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
 </svg>
 
@@ -249,14 +250,14 @@ body.v-tablet .fg2,body.v-desktop .fg2{grid-template-columns:1fr 1fr}
         <small>Sierra Leone, West Africa</small>
         <b>Transforming Data into Strategic Intelligence</b>
         <span>Health information systems, data analytics, malaria surveillance and digital health solutions for National Malaria Programmes and health sector partners.</span>
-        <div class="acts"><button class="btn" data-go="projects"><svg class="u"><use href="#folder"/></svg>View Our Projects</button><button class="btn sec" data-go="tools"><svg class="u"><use href="#tool"/></svg>Explore Tools</button></div>
+        <div class="acts"><button class="btn" data-go="projects"><svg class="u"><use href="#folder"/></svg>View Our Projects</button><button class="btn sec" data-go="services"><svg class="u"><use href="#grid"/></svg>Our Services</button></div>
       </div>
     </div>
     <div class="sum">
       <div><b>50+</b><span>Staff</span></div>
       <div><b>10+</b><span>Projects</span></div>
       <div><b>2+</b><span>Years</span></div>
-      <div><b>8</b><span>Tools Built</span></div>
+      <div><b>100+</b><span>Apps Built</span></div>
     </div>
     <div class="lh">What we do</div>
     <div class="grid" id="homeGrid"></div>
@@ -309,7 +310,12 @@ body.v-tablet .fg2,body.v-desktop .fg2{grid-template-columns:1fr 1fr}
     <div class="lh">Implemented projects</div>
     <p class="intro">Field implementations and partnerships with the National Malaria Control Programme (NMCP) and Ministry of Health and Sanitation.</p>
     <div class="grid" id="projGrid"></div>
+  </section>
+
+  <!-- DATA SCIENCE PROJECTS -->
+  <section id="p-datascience" hidden>
     <div class="lh">Data science projects</div>
+    <p class="intro">Data science innovations in health analytics and machine learning. Open any project to use it live.</p>
     <div class="chips">
       <button class="chip on" data-f="all">All Projects</button>
       <button class="chip" data-f="health">Health Analytics</button>
@@ -323,13 +329,6 @@ body.v-tablet .fg2,body.v-desktop .fg2{grid-template-columns:1fr 1fr}
     <div class="lh">Images gallery</div>
     <p class="intro">Visual showcase of our projects, team, and impact since 2023.</p>
     <div class="grid" id="photoGrid"></div>
-  </section>
-
-  <!-- TOOLS -->
-  <section id="p-tools" hidden>
-    <div class="lh">Software tools we have built</div>
-    <p class="intro">Open source and custom digital health tools for malaria and health programs.</p>
-    <div class="grid" id="toolGrid"></div>
   </section>
 
   <!-- OFFICE -->
@@ -406,8 +405,6 @@ body.v-tablet .fg2,body.v-desktop .fg2{grid-template-columns:1fr 1fr}
     </div>
     <div class="msec">Go to</div>
     <div id="mPages"></div>
-    <div class="msec">Software tools</div>
-    <div id="mTools"></div>
   </div>
 </div>
 <!-- password -->
@@ -426,6 +423,8 @@ body.v-tablet .fg2,body.v-desktop .fg2{grid-template-columns:1fr 1fr}
 /* ===== SETTINGS: put your links and passwords here ===== */
 // Web app URL of ContactInbox.gs (Deploy > Web app). Leave empty until it is deployed.
 const API_URL = '';
+// ICF-SL app repository, opened by the Apps tab
+const APPS_URL = 'https://informatics-consultancy-firm.github.io/app-repository/';
 // Office links. Paste each URL and set each password.
 const OFFICE_LINKS = [
   { title: 'Policies',         icon: 'shield', text: 'ICF-SL policies and forms.',                  url: '', password: '' },
@@ -440,8 +439,8 @@ const pad = n => String(n).padStart(2, '0');
 const store = { get(k, d){ try { return localStorage.getItem(k) ?? d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} } };
 
 const PAGES = [
-  ['home','Home','home'],['about','About ICF','info'],['services','Services','grid'],['projects','Projects','folder'],
-  ['images','Images','image'],['tools','Software Tools','tool'],['contact','Contact','mail'],['office','Office','lock']
+  ['home','Home','home'],['about','About ICF','info'],['services','Services','grid'],['projects','Implemented Projects','folder'],['datascience','Data Science Projects','chart'],
+  ['images','Images','image'],['apps','Apps','apps'],['contact','Contact','mail'],['office','Office','lock']
 ];
 
 const HOME = [
@@ -503,16 +502,6 @@ const DS = [
 
 const PHOTOS = [['ceo.jpg','RBM Meeting in Dakar, Senegal','December 2025'],['amp.jpeg','AMP Workshop in Kampala, Uganda','January 2026'],['waho.jpeg','WAHO Workshop in Conakry, Guinea','March 2026'],['rbm.jpeg','RBM Meeting in Nairobi, Kenya','April 2026']];
 
-const TOOLS = [
-  ['download','DHIS2 Data Extractor','Extract routine health data from DHIS2 systems with customizable filters and output formats for NMCP analysis.','https://mohamedsillahkanu.github.io/dataset-download/'],
-  ['merge','File Combiner','Merge and combine multiple data files into a single consolidated dataset for health program analysis.','https://mohamedsillahkanu.github.io/combine-files/'],
-  ['outlier','Outlier Detection','Statistical outlier identification and handling for DHIS2 routine data quality assurance.','https://mohamedsillahkanu.github.io/outlier/'],
-  ['match','Fuzzy Name Matcher','Fuzzy logic matching tool for reconciling health facility names across MFL, DHIS2 and shapefiles.','https://mohamedsillahkanu.github.io/fuzzy-mfl-dhis2/'],
-  ['target','HF Coordinate Cleaner','Clean and validate geographic coordinates for health facilities across Sierra Leone.','https://mohamedsillahkanu.github.io/hf-coordinate-cleaning/'],
-  ['swap','Wide to Long Converter','Reshape datasets between wide and long tabular formats for analysis compatibility.','https://mohamedsillahkanu.github.io/wide-to-long-format/'],
-  ['gauge','Reporting Rate Analyser','Calculate and visualize health facility reporting rates by administrative level and period.','https://mohamedsillahkanu.github.io/reporting-rate/'],
-  ['layers','GeoJSON / Shapefile Converter','Convert between GeoJSON and Shapefile formats for GIS workflow compatibility.','https://mohamedsillahkanu.github.io/geojson-to-shapefile/']
-];
 
 const pic = (src, alt) => `<img src="${src}" alt="${alt}" loading="lazy" onerror="this.outerHTML='<svg class=&quot;u&quot;><use href=&quot;#image&quot;/></svg>'">`;
 const pills = (list, cls = '') => `<div class="people">${list.map(t => `<span class="pill ${cls}">${t}</span>`).join('')}</div>`;
@@ -526,22 +515,20 @@ function role(n, label, title, text, extra, actions, thumb){
 /* ===== render ===== */
 $('tabs').innerHTML = PAGES.map(([id, l, i]) => `<button class="tab" data-tab="${id}">${ic(i)}${l}${id === 'office' ? '<i class="badge" data-badge hidden></i>' : ''}</button>`).join('');
 $('mPages').innerHTML = PAGES.map(([id, l, i]) => `<button class="mi" data-go="${id}"><span class="n">${ic(i)}</span><span style="flex:1">${l}</span>${id === 'office' ? '<i class="badge" data-badge hidden></i>' : ''}</button>`).join('');
-$('mTools').innerHTML = TOOLS.map(([i, t], k) => `<button class="mi" data-tool="${k}"><span class="n">${pad(k + 1)}</span><span>${t}</span></button>`).join('');
 $('checks').innerHTML = CHECKS.map(c => `<li><span class="n">${ic('check')}</span><span>${c}</span></li>`).join('');
 $('homeGrid').innerHTML = HOME.map(([i, t, d], k) => role(k + 1, 'AREA', t, d, '', `<button class="btn sec" data-go="services">${ic(i)}See services</button>`)).join('');
 $('svcGrid').innerHTML = SERVICES.map(([i, t, d, tg], k) => role(k + 1, 'SERVICE', t, d, pills(tg), `<button class="btn" data-svc="${k}">${ic(i)}View service</button>`)).join('');
 $('projGrid').innerHTML = PROJ.map((p, k) => role(k + 1, 'PROJECT', p.t, p.where, pills([p.y, p.partner], 'year'), `<button class="btn" data-proj="${k}">${ic(p.i)}View project</button>`)).join('');
 $('dsGrid').innerHTML = DS.map(([c, i, t, d, tg], k) => `<div data-cat="${c}">${role(k + 1, 'DATA', t, d, pills(tg), `<button class="btn" data-ds="${k}">${ic('ext')}Open live</button>`)}</div>`).join('');
 $('photoGrid').innerHTML = PHOTOS.map(([s, t, d], k) => role(k + 1, 'IMAGE', t, d, '', `<button class="btn sec" data-photo="${k}">${ic('image')}View image</button>`, pic(s, t))).join('');
-$('toolGrid').innerHTML = TOOLS.map(([i, t, d], k) => role(k + 1, 'TOOL', t, d, pills(['Live'], 'live'), `<button class="btn" data-tool="${k}">${ic(i)}Open tool</button>`)).join('');
 
 $('officeGrid').innerHTML = OFFICE_LINKS.map((o, k) => role(k + 1, 'OFFICE', o.title, o.text, pills(['<svg class="u" style="width:13px;height:13px"><use href="#lock"/></svg>Password'], 'lock'), `<button class="btn" data-office="${k}">${ic(o.icon)}Open</button>`)).join('');
 
 /* ===== tabs ===== */
 function showTab(t){
-  if (!PAGES.find(p => p[0] === t)) t = 'home';
+  if (t === 'apps' || !PAGES.find(p => p[0] === t)) t = 'home';
   document.querySelectorAll('.tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); if (b.dataset.tab === t) b.scrollIntoView({ block:'nearest', inline:'center' }); });
-  PAGES.forEach(([id]) => $('p-' + id).hidden = id !== t);
+  PAGES.forEach(([id]) => { const el = $('p-' + id); if (el) el.hidden = id !== t; });
   $('ctxSub').textContent = t === 'home' ? 'Sierra Leone, established 2023' : PAGES.find(p => p[0] === t)[1];
   scrollTo(0, 0);
 }
@@ -567,7 +554,15 @@ function closeSheet(){
   if (!$('sheet').classList.contains('on')) return;
   $('sheet').classList.remove('on'); document.body.style.overflow = ''; $('sFrame').setAttribute('src', 'about:blank');
 }
-$('sBack').onclick = closeSheet;
+/* Apps tab: opens the app repository; Back returns to the website */
+let appsOpen = false;
+function openApps(){
+  openLive('Website', 'ICF-SL Apps', APPS_URL);
+  appsOpen = true; history.pushState({ icfApps: 1 }, '');
+}
+function backFromSheet(){ if (appsOpen) history.back(); else closeSheet(); }
+addEventListener('popstate', () => { if (appsOpen){ appsOpen = false; closeSheet(); } });
+$('sBack').onclick = backFromSheet;
 const head = (i, small, h, sub) => `<div class="phead"><div class="av">${ic(i)}</div><div><small>${small}</small><h2>${h}</h2><span>${sub}</span></div></div>`;
 
 function openSvc(k){
@@ -591,17 +586,17 @@ function openPhoto(k){
 
 /* ===== clicks ===== */
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-go],[data-tab],[data-svc],[data-proj],[data-ds],[data-tool],[data-photo],[data-office],[data-inbox],[data-msg],[data-inboxback]');
+  const b = e.target.closest('[data-go],[data-tab],[data-svc],[data-proj],[data-ds],[data-photo],[data-office],[data-inbox],[data-msg],[data-inboxback]');
   if (!b) return;
   closeMenu();
   const d = b.dataset;
-  if (d.go) go(d.go);
+  if (d.go === 'apps' || d.tab === 'apps') openApps();
+  else if (d.go) go(d.go);
   else if (d.tab) go(d.tab);
   else if (d.svc) openSvc(+d.svc);
   else if (d.proj) openProj(+d.proj);
   else if (d.photo) openPhoto(+d.photo);
-  else if (d.ds){ const x = DS[+d.ds]; openLive('Projects', x[2], x[5]); }
-  else if (d.tool){ const x = TOOLS[+d.tool]; openLive('Tools', x[1], x[3]); }
+  else if (d.ds){ const x = DS[+d.ds]; openLive('Data Science', x[2], x[5]); }
   else if (d.office) openOffice(+d.office);
   else if (d.inbox || d.inboxback) openInbox();
   else if (d.msg) openMsg(d.msg);
@@ -739,7 +734,7 @@ function openMenu(){ $('menu').classList.add('on'); }
 function closeMenu(){ $('menu').classList.remove('on'); }
 $('menuBtn').onclick = openMenu; $('mClose').onclick = closeMenu;
 $('menu').onclick = e => { if (e.target === $('menu')) closeMenu(); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape'){ if ($('pwModal').classList.contains('on')) closePw(null); else { closeMenu(); closeSheet(); } } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ if ($('pwModal').classList.contains('on')) closePw(null); else { closeMenu(); backFromSheet(); } } });
 </script>
 </body>
 </html>
